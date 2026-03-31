@@ -9,7 +9,6 @@ syntax on
 
 set encoding=utf-8
 set fileencodings=ucs-bom,utf-8,cp936,big5,euc-jp,euc-kr,gb18030,latin1
-set nocp
 set noswapfile
 set ruler           " Show the line and column number of the cursor position, separated by a comma.
 set relativenumber  " Show numbers relative to current line, easier for manipulating text.
@@ -23,7 +22,6 @@ set incsearch       " While typing a search command, show immediately where the 
 set ignorecase      " Ignore case in search patterns.
 set smartcase       " Override the 'ignorecase' option if the search pattern contains upper case characters.
 set autoindent      " Copy indent from current line when starting a new line (typing <CR> in Insert mode or when using the \"o\" or \"O\" command).
-set cm=blowfish2    " Set encryption method
 
 " Use the appropriate number of spaces to insert a <Tab>.
 " Spaces are used in indents with the '>' and '<' commands
@@ -72,11 +70,11 @@ set background=dark
 "set mouse=a         " Enable the use of the mouse.
 
 let mapleader = "\<Space>"
-" Fuzzy search files, buffers, history via fzf-vim plugin
-nnoremap <Leader>o :Files<CR>
-nnoremap <Leader>b :Buffers<CR>
-nnoremap <Leader>h :History<CR>
-nnoremap <Leader>r :Rg<CR>
+" Fuzzy search files, buffers, history via telescope
+nnoremap <Leader>o :Telescope find_files<CR>
+nnoremap <Leader>b :Telescope buffers<CR>
+nnoremap <Leader>h :Telescope oldfiles<CR>
+nnoremap <Leader>r :Telescope live_grep<CR>
 
 nnoremap <Leader>w :w<CR>
 nnoremap <Leader>x :x<CR>
