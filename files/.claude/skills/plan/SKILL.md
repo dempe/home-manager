@@ -36,6 +36,7 @@ These should all be `##`-level headings in the generated file.
 
 The plan file MUST use RFC 2119 terminology throughout.
 
+- `Summary` -- Summarize the plan at a high level
 - `Requirements` -- Describe desired end state via a series of requirements.
 - `Context` -- Describe the context of the problem based on what was discovered in the discovery and research phase.
 - `Implementation` -- Tasks to achieve requirements given context. All tasks MUST be checkboxes.
