@@ -37,12 +37,12 @@ These should all be `##`-level headings in the generated file.
 The plan file MUST use RFC 2119 terminology throughout.
 
 - `Summary` -- Summarize the plan at a high level
-- `Requirements` -- Describe desired end state via a series of requirements.
+- `Requirements` -- Describe desired end state via a series of requirements. You SHALL label each requirement `R0` ... `Rn`.
 - `Context` -- Describe the context of the problem based on what was discovered in the discovery and research phase.
-- `Implementation` -- Tasks to achieve requirements given context. All tasks MUST be checkboxes.
-- `Verification` -- List steps to take to verify that end state/goal has been achieved. Use checkboxes.
-- `Gotchas` -- Are there any traps?  Anything confusing?
-- `Open Questions` -- Was there anything that could not be resolved during research?
+- `Implementation` -- Tasks to achieve requirements given context. All tasks MUST be checkboxes.  You are encouraged to break this into phases, Phase A ... Phase Z.  You SHALL label each task `T0` ... `Tn`.
+- `Verification` -- List steps to take to verify that end state/goal has been achieved. You SHALL use checkboxes. You SHALL label verification steps `V0` ... `Vn`.
+- `Gotchas` -- Are there any traps?  Anything confusing? You SHALL label each gotcha `G0` ... `Gn`.
+- `Open Questions` -- Was there anything that could not be resolved during research?  You SHALL label each question as `Q0` ... `Qn`
 
 ## File output
 
