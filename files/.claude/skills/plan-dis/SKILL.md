@@ -68,6 +68,8 @@ Each requirement MUST:
 * Use RFC 2119 terminology.
 * Be labeled `R0`, `R1`, through `Rn`.
 
+You MAY specify a requirement as a unit test signature IF applicable.  Any unit test signatures are implied "MUST" syntax.
+
 ## Context Section
 
 Provide any background information, which MAY include:
