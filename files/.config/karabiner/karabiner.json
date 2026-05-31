@@ -5,7 +5,7 @@
             "selected": true,
             "complex_modifications": {
                 "parameters": {
-                    "basic.simultaneous_threshold_milliseconds": 60,
+                    "basic.simultaneous_threshold_milliseconds": 200,
                     "basic.to_if_alone_timeout_milliseconds": 200,
                     "basic.to_if_held_down_threshold_milliseconds": 200
                 },
@@ -25,7 +25,12 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "japanese_kana"
+                                    "key_code": "japanese_kana",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
@@ -427,6 +432,34 @@
                         ]
                     },
                     {
+                        "description": "(eisuu_layer + semicolon) -> (0).",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "eisuu_layer",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "semicolon",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "(semicolon) -> (return_or_enter).",
                         "manipulators": [
                             {
@@ -576,6 +609,34 @@
                                 "to_if_alone": [
                                     {
                                         "key_code": "tab"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "(eisuu_layer + quote) -> (hyphen).",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "variable_if",
+                                        "name": "eisuu_layer",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "quote",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "hyphen"
                                     }
                                 ]
                             }
@@ -932,29 +993,6 @@
                                 "to": [
                                     {
                                         "key_code": "9"
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "basic",
-                                "conditions": [
-                                    {
-                                        "type": "variable_if",
-                                        "name": "eisuu_layer",
-                                        "value": 1
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "semicolon",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "0"
                                     }
                                 ]
                             }
