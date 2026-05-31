@@ -63,28 +63,44 @@
                         ]
                     },
                     {
-                        "description": "(japanese_eisuu) -> (left_command) ON Apple Magic Keyboard.",
+                        "description": "(japanese_eisuu) -> (eisuu_layer variable) ON Apple Magic Keyboard.",
                         "manipulators": [
                             {
+                                "type": "basic",
                                 "conditions": [
                                     {
+                                        "type": "device_if",
                                         "identifiers": [
                                             {
                                                 "vendor_id": 76
                                             }
-                                        ],
-                                        "type": "device_if"
+                                        ]
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "japanese_eisuu"
+                                    "key_code": "japanese_eisuu",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
                                 },
                                 "to": [
                                     {
-                                        "key_code": "left_command"
+                                        "set_variable": {
+                                            "name": "eisuu_layer",
+                                            "value": 1
+                                        }
                                     }
                                 ],
-                                "type": "basic"
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "eisuu_layer",
+                                            "value": 0
+                                        }
+                                    }
+                                ]
                             }
                         ]
                     },
@@ -649,14 +665,14 @@
                         ]
                     },
                     {
-                        "description": "(tab_layer + u) -> (open_bracket).",
+                        "description": "(eisuu_layer + u) -> (open_bracket).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "tab_layer",
+                                        "name": "eisuu_layer",
                                         "value": 1
                                     }
                                 ],
@@ -677,14 +693,14 @@
                         ]
                     },
                     {
-                        "description": "(tab_layer + i) -> (close_bracket).",
+                        "description": "(eisuu_layer + i) -> (close_bracket).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "tab_layer",
+                                        "name": "eisuu_layer",
                                         "value": 1
                                     }
                                 ],
