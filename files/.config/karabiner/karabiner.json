@@ -309,6 +309,26 @@
 											]
 										},
                     {
+                      "description": "(shift + delete_or_backspace) -> (delete_forward)",
+                      "manipulators": [
+                        {
+                          "type": "basic",
+                          "from": {
+                            "key_code": "delete_or_backspace",
+                            "modifiers": {
+                              "mandatory": ["shift"],
+                              "optional": ["any"]
+                            }
+                          },
+                          "to": [
+                            {
+                              "key_code": "delete_forward"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
                         "description": "(semicolon) -> (return_or_enter).",
                         "manipulators": [
                             {
