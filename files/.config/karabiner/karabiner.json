@@ -286,14 +286,14 @@
 											]
 										},
 										{
-											"description": "(a + s) -> (escape).",
+											"description": "(n + m) -> (right_option).",
 											"manipulators": [
 												{
 													"type": "basic",
 													"from": {
 														"simultaneous": [
-															{ "key_code": "a" },
-															{ "key_code": "s" }
+															{ "key_code": "n" },
+															{ "key_code": "m" }
 														],
 														"modifiers": {
 															"optional": ["any"]
@@ -301,29 +301,7 @@
 													},
 													"to": [
 														{
-															"key_code": "escape"
-														}
-													]
-												}
-											]
-										},
-										{
-											"description": "(w + e) -> (tab).",
-											"manipulators": [
-												{
-													"type": "basic",
-													"from": {
-														"simultaneous": [
-															{ "key_code": "w" },
-															{ "key_code": "e" }
-														],
-														"modifiers": {
-															"optional": ["any"]
-														}
-													},
-													"to": [
-														{
-															"key_code": "tab",
+															"key_code": "right_option",
 															"lazy": true
 														}
 													]
@@ -472,6 +450,10 @@
             "selected": true,
             "simple_modifications": [
             ],
+            "simultaneous_options": {
+              "detect_key_down_uninterruptedly": true,
+              "key_down_order": "insensitive"
+            },
             "virtual_hid_keyboard": {
                 "country_code": 0,
                 "keyboard_type_v2": "ansi"
