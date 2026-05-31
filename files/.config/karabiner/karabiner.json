@@ -253,7 +253,7 @@
                         ]
                     },
                     {
-                        "description": "(s + d) -> (left_control).",
+                        "description": "(s + d) -> (left_control), (escape IF ALONE).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -276,6 +276,11 @@
                                     {
                                         "key_code": "left_control",
                                         "lazy": true
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
                                     }
                                 ]
                             }
