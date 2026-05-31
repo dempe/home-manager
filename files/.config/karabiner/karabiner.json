@@ -3,7 +3,7 @@
         {
             "complex_modifications": {
                 "parameters": {
-                    "basic.simultaneous_threshold_milliseconds": 1,
+                    "basic.simultaneous_threshold_milliseconds": 30,
                     "basic.to_if_alone_timeout_milliseconds": 200,
                     "basic.to_if_held_down_threshold_milliseconds": 200
                 },
@@ -159,6 +159,52 @@
                             }
                         ]
                     },
+										{
+											"description": "(j + k) -> (right_command) ON ALL.",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "j" },
+															{ "key_code": "k" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "right_command",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(d + f) -> (left_command) ON ALL.",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "d" },
+															{ "key_code": "f" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "right_command",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
                     {
                         "description": "(semicolon) -> (return_or_enter) ON ALL EXCEPT ergodox IN ALL EXCEPT tis-100.",
                         "manipulators": [
