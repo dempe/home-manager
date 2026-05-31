@@ -11,22 +11,6 @@
                 },
                 "rules": [
                     {
-                        "description": "(delete_or_backspace) -> (delete_forward).",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "delete_or_backspace"
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "delete_forward"
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "(japanese_kana) -> (delete_or_backspace) ON Apple Magic Keyboard.",
                         "manipulators": [
                             {
@@ -46,22 +30,6 @@
                                 "to": [
                                     {
                                         "key_code": "delete_or_backspace"
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(right_command) -> (delete_forward).",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "right_command"
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "delete_forward"
                                     }
                                 ],
                                 "type": "basic"
