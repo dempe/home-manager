@@ -3,7 +3,7 @@
         {
             "complex_modifications": {
                 "parameters": {
-                    "basic.simultaneous_threshold_milliseconds": 30,
+                    "basic.simultaneous_threshold_milliseconds": 60,
                     "basic.to_if_alone_timeout_milliseconds": 200,
                     "basic.to_if_held_down_threshold_milliseconds": 200
                 },
@@ -233,6 +233,97 @@
 													"to": [
 														{
 															"key_code": "right_control",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(f + g) -> (left_shift).",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "f" },
+															{ "key_code": "g" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "left_shift",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(h + j) -> (right_shift).",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "h" },
+															{ "key_code": "j" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "right_shift",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(a + s) -> (escape).",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "a" },
+															{ "key_code": "s" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "escape"
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(w + e) -> (tab).",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "w" },
+															{ "key_code": "e" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "tab",
 															"lazy": true
 														}
 													]
