@@ -9,15 +9,9 @@
                 },
                 "rules": [
                     {
-                        "description": "(delete_or_backspace) -> (delete_forward) ON ALL EXCEPT ergodox.",
+                        "description": "(delete_or_backspace) -> (delete_forward).",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "identifiers": [{ "vendor_id": 12951 }],
-                                        "type": "device_unless"
-                                    }
-                                ],
                                 "from": { "key_code": "delete_or_backspace" },
                                 "to": [{ "key_code": "delete_forward" }],
                                 "type": "basic"
@@ -41,15 +35,9 @@
                         ]
                     },
                     {
-                        "description": "(right_command) -> (delete_forward) ON ALL EXCEPT ergodox.",
+                        "description": "(right_command) -> (delete_forward).",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "identifiers": [{ "vendor_id": 12951 }],
-                                        "type": "device_unless"
-                                    }
-                                ],
                                 "from": { "key_code": "right_command" },
                                 "to": [{ "key_code": "delete_forward" }],
                                 "type": "basic"
@@ -89,7 +77,7 @@
                         ]
                     },
                     {
-                        "description": "(right_shift) -> (backslash) ON ALL.",
+                        "description": "(right_shift) -> (backslash).",
                         "manipulators": [
                             {
                                 "from": { "key_code": "right_shift" },
@@ -100,7 +88,7 @@
                         ]
                     },
                     {
-                        "description": "(right_shift + left_shift) -> (pipe) ON ALL.",
+                        "description": "(right_shift + left_shift) -> (pipe).",
                         "manipulators": [
                             {
                                 "from": {
@@ -118,7 +106,7 @@
                         ]
                     },
                     {
-                        "description": "(left_shift) -> (grave_accent_and_tilde) ON ALL.",
+                        "description": "(left_shift) -> (grave_accent_and_tilde).",
                         "manipulators": [
                             {
                                 "from": { "key_code": "left_shift" },
@@ -129,7 +117,7 @@
                         ]
                     },
                     {
-                        "description": "(left_shift + right_shift) -> (grave_accent_and_tilde + left_shift) ON ALL.",
+                        "description": "(left_shift + right_shift) -> (grave_accent_and_tilde + left_shift).",
                         "manipulators": [
                             {
                                 "from": {
@@ -147,7 +135,7 @@
                         ]
                     },
                     {
-                        "description": "(international1) -> (grave_accent_and_tilde) ON ALL.",
+                        "description": "(international1) -> (grave_accent_and_tilde).",
                         "manipulators": [
                             {
                                 "from": {
@@ -160,7 +148,7 @@
                         ]
                     },
 										{
-											"description": "(j + k) -> (right_command) ON ALL.",
+											"description": "(j + k) -> (right_command).",
 											"manipulators": [
 												{
 													"type": "basic",
@@ -183,7 +171,7 @@
 											]
 										},
 										{
-											"description": "(d + f) -> (left_command) ON ALL.",
+											"description": "(d + f) -> (left_command).",
 											"manipulators": [
 												{
 													"type": "basic",
@@ -198,7 +186,53 @@
 													},
 													"to": [
 														{
-															"key_code": "right_command",
+															"key_code": "left_command",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(a + s) -> (left_control).",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "a" },
+															{ "key_code": "s" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "left_control",
+															"lazy": true
+														}
+													]
+												}
+											]
+										},
+										{
+											"description": "(l + return_or_enter) -> (right_control).",
+											"manipulators": [
+												{
+													"type": "basic",
+													"from": {
+														"simultaneous": [
+															{ "key_code": "l" },
+															{ "key_code": "return_or_enter" }
+														],
+														"modifiers": {
+															"optional": ["any"]
+														}
+													},
+													"to": [
+														{
+															"key_code": "right_control",
 															"lazy": true
 														}
 													]
@@ -206,21 +240,9 @@
 											]
 										},
                     {
-                        "description": "(semicolon) -> (return_or_enter) ON ALL EXCEPT ergodox IN ALL EXCEPT tis-100.",
+                        "description": "(semicolon) -> (return_or_enter).",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^unity\\.Zachtronics\\.TIS-100$"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    },
-                                    {
-                                        "identifiers": [{ "vendor_id": 12951 }],
-                                        "type": "device_unless"
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "semicolon",
                                     "modifiers": { "optional": ["any"] }
@@ -231,7 +253,7 @@
                         ]
                     },
                     {
-                        "description": "((left_control + left_command + left_shift + left_option) + h, j, k, l) -> (arrows) ON ALL",
+                        "description": "((left_control + left_command + left_shift + left_option) + h, j, k, l) -> (arrows)",
                         "manipulators": [
                             {
                                 "from": {
@@ -268,7 +290,7 @@
                         ]
                     },
                     {
-                        "description": "(tab) -> (left_control + left_command + left_shift + left_option) ON ALL.",
+                        "description": "(tab) -> (left_control + left_command + left_shift + left_option).",
                         "manipulators": [
                             {
                                 "from": {
@@ -287,21 +309,9 @@
                         ]
                     },
                     {
-                        "description": "(return_or_enter) -> (left_control), (semicolon IF ALONE) ON ALL EXCEPT ergodox IN ALL EXCEPT tis-100.",
+                        "description": "(return_or_enter) -> (left_control), (semicolon IF ALONE).",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "bundle_identifiers": [
-                                            "^unity\\.Zachtronics\\.TIS-100$"
-                                        ],
-                                        "type": "frontmost_application_unless"
-                                    },
-                                    {
-                                        "identifiers": [{ "vendor_id": 12951 }],
-                                        "type": "device_unless"
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "return_or_enter",
                                     "modifiers": { "optional": ["any"] }
@@ -313,7 +323,7 @@
                         ]
                     },
                     {
-                        "description": "(caps_lock) -> (left_control), (escape IF ALONE) ON ALL.",
+                        "description": "(caps_lock) -> (left_control), (escape IF ALONE).",
                         "manipulators": [
                             {
                                 "from": {
@@ -327,7 +337,7 @@
                         ]
                     },
                     {
-                        "description": "(left_control) -> (escape IF ALONE) ON ALL EXCEPT ergodox.",
+                        "description": "(left_control) -> (escape IF ALONE).",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -356,6 +366,13 @@
                         "vendor_id": 1133
                     },
                     "ignore": false
+                },
+                {
+                    "identifiers": {
+                        "is_pointing_device": false,
+                        "vendor_id": 12951
+                    },
+                    "ignore": true
                 }
             ],
             "fn_function_keys": [
