@@ -194,14 +194,14 @@
 											]
 										},
 										{
-											"description": "(a + s) -> (left_control).",
+											"description": "(s + d) -> (left_control).",
 											"manipulators": [
 												{
 													"type": "basic",
 													"from": {
 														"simultaneous": [
-															{ "key_code": "a" },
-															{ "key_code": "s" }
+															{ "key_code": "s" },
+															{ "key_code": "d" }
 														],
 														"modifiers": {
 															"optional": ["any"]
@@ -217,14 +217,14 @@
 											]
 										},
 										{
-											"description": "(l + return_or_enter) -> (right_control).",
+											"description": "(k + l) -> (right_control).",
 											"manipulators": [
 												{
 													"type": "basic",
 													"from": {
 														"simultaneous": [
-															{ "key_code": "l" },
-															{ "key_code": "return_or_enter" }
+															{ "key_code": "k" },
+															{ "key_code": "l" }
 														],
 														"modifiers": {
 															"optional": ["any"]
