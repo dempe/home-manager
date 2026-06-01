@@ -11,45 +11,6 @@
                 },
                 "rules": [
                     {
-                        "description": "(left_control + return_or_enter) -> (numbers_and_symbols layer).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "left_control"
-                                        },
-                                        {
-                                            "key_code": "return_or_enter"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "set_variable": {
-                                            "name": "numbers_and_symbols",
-                                            "value": 1
-                                        }
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "set_variable": {
-                                            "name": "numbers_and_symbols",
-                                            "value": 0
-                                        }
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
                         "description": "(shift + japanese_kana) -> (delete_forward)",
                         "manipulators": [
                             {
@@ -587,9 +548,10 @@
                         ]
                     },
                     {
-                        "description": "(return_or_enter) -> (left_control), (semicolon IF ALONE).",
+                        "description": "(return_or_enter) -> (numbers_and_symbols layer), (semicolon IF ALONE).",
                         "manipulators": [
                             {
+                                "type": "basic",
                                 "from": {
                                     "key_code": "return_or_enter",
                                     "modifiers": {
@@ -600,15 +562,25 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "left_control"
+                                        "set_variable": {
+                                            "name": "numbers_and_symbols",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "numbers_and_symbols",
+                                            "value": 0
+                                        }
                                     }
                                 ],
                                 "to_if_alone": [
                                     {
                                         "key_code": "semicolon"
                                     }
-                                ],
-                                "type": "basic"
+                                ]
                             }
                         ]
                     },
@@ -639,17 +611,18 @@
                         ]
                     },
                     {
-                        "description": "(left_control) -> (escape IF ALONE).",
+                        "description": "(left_control) -> (numbers_and_symbols layer), (escape IF ALONE).",
                         "manipulators": [
                             {
+                                "type": "basic",
                                 "conditions": [
                                     {
+                                        "type": "device_unless",
                                         "identifiers": [
                                             {
                                                 "vendor_id": 12951
                                             }
-                                        ],
-                                        "type": "device_unless"
+                                        ]
                                     }
                                 ],
                                 "from": {
@@ -662,15 +635,25 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "left_control"
+                                        "set_variable": {
+                                            "name": "numbers_and_symbols",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "numbers_and_symbols",
+                                            "value": 0
+                                        }
                                     }
                                 ],
                                 "to_if_alone": [
                                     {
                                         "key_code": "escape"
                                     }
-                                ],
-                                "type": "basic"
+                                ]
                             }
                         ]
                     },
