@@ -11,6 +11,30 @@
                 },
                 "rules": [
                     {
+                        "description": "(shift + japanese_kana) -> (delete_forward)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "japanese_kana",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "shift"
+                                        ],
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "delete_forward"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "(japanese_kana) -> (delete_or_backspace) ON Apple Magic Keyboard.",
                         "manipulators": [
                             {
@@ -35,32 +59,6 @@
                                 "to": [
                                     {
                                         "key_code": "delete_or_backspace"
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(left_command) -> (left_option) ON Apple Magic Keyboard.",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 76
-                                            }
-                                        ],
-                                        "type": "device_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "left_command"
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_option"
                                     }
                                 ],
                                 "type": "basic"
@@ -292,7 +290,7 @@
                         ]
                     },
                     {
-                        "description": "(j + l) -> (right_control).",
+                        "description": "(j + l) -> (right_control), (escape IF ALONE).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -316,70 +314,17 @@
                                         "key_code": "right_control",
                                         "lazy": true
                                     }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(d + g) -> (left_shift).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "d"
-                                        },
-                                        {
-                                            "key_code": "g"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
+                                ],
+                                "to_if_alone": [
                                     {
-                                        "key_code": "left_shift",
-                                        "lazy": true
+                                        "key_code": "escape"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "description": "(k + h) -> (right_shift).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "k"
-                                        },
-                                        {
-                                            "key_code": "h"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_shift",
-                                        "lazy": true
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(n + m) -> (right_option).",
+                        "description": "(n + m) -> (left_option).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -400,32 +345,8 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "right_option",
+                                        "key_code": "left_option",
                                         "lazy": true
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(shift + delete_or_backspace) -> (delete_forward)",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "key_code": "delete_or_backspace",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "shift"
-                                        ],
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "delete_forward"
                                     }
                                 ]
                             }
