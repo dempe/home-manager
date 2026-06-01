@@ -321,14 +321,14 @@
                         ]
                     },
                     {
-                        "description": "(f + g) -> (left_shift).",
+                        "description": "(d + g) -> (left_shift).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": {
                                     "simultaneous": [
                                         {
-                                            "key_code": "f"
+                                            "key_code": "d"
                                         },
                                         {
                                             "key_code": "g"
@@ -350,17 +350,17 @@
                         ]
                     },
                     {
-                        "description": "(h + j) -> (right_shift).",
+                        "description": "(k + h) -> (right_shift).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": {
                                     "simultaneous": [
                                         {
-                                            "key_code": "h"
+                                            "key_code": "k"
                                         },
                                         {
-                                            "key_code": "j"
+                                            "key_code": "h"
                                         }
                                     ],
                                     "modifiers": {
