@@ -162,74 +162,6 @@
                         ]
                     },
                     {
-                        "description": "(j + k) -> (right_control).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "j"
-                                        },
-                                        {
-                                            "key_code": "k"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_control",
-                                        "lazy": true
-                                    }
-                                ],
-                                "to_if_alone": [
-                                    {
-                                        "key_code": "escape"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(d + f) -> (left_control).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "d"
-                                        },
-                                        {
-                                            "key_code": "f"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "left_control",
-                                        "lazy": true
-                                    }
-                                ],
-                                "to_if_alone": [
-                                    {
-                                        "key_code": "escape"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
                         "description": "(n + m) -> (left_option).",
                         "manipulators": [
                             {
@@ -533,22 +465,12 @@
                         ]
                     },
                     {
-                        "description": "(left_control) -> (numbers_and_symbols layer), (escape IF ALONE).",
+                        "description": "(right_command) -> (numbers_and_symbols layer), (escape IF ALONE).",
                         "manipulators": [
                             {
                                 "type": "basic",
-                                "conditions": [
-                                    {
-                                        "type": "device_unless",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 12951
-                                            }
-                                        ]
-                                    }
-                                ],
                                 "from": {
-                                    "key_code": "left_control",
+                                    "key_code": "right_command",
                                     "modifiers": {
                                         "optional": [
                                             "any"
