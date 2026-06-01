@@ -439,6 +439,32 @@
                         ]
                     },
                     {
+                        "description": "(left_control) -> (escape IF ALONE).",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "left_control",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "left_control"
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "(caps_lock) -> (left_control), (escape IF ALONE).",
                         "manipulators": [
                             {
