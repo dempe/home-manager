@@ -35,19 +35,9 @@
                         ]
                     },
                     {
-                        "description": "(japanese_kana) -> (delete_or_backspace) ON Apple Magic Keyboard.",
+                        "description": "(japanese_kana) -> (delete_or_backspace).",
                         "manipulators": [
                             {
-                                "conditions": [
-                                    {
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 76
-                                            }
-                                        ],
-                                        "type": "device_if"
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "japanese_kana",
                                     "modifiers": {
@@ -66,20 +56,10 @@
                         ]
                     },
                     {
-                        "description": "(japanese_eisuu) -> (left_command) ON Apple Magic Keyboard.",
+                        "description": "(japanese_eisuu) -> (left_command).",
                         "manipulators": [
                             {
                                 "type": "basic",
-                                "conditions": [
-                                    {
-                                        "type": "device_if",
-                                        "identifiers": [
-                                            {
-                                                "vendor_id": 76
-                                            }
-                                        ]
-                                    }
-                                ],
                                 "from": {
                                     "key_code": "japanese_eisuu"
                                 },
@@ -182,7 +162,7 @@
                         ]
                     },
                     {
-                        "description": "(j + k) -> (right_command).",
+                        "description": "(j + k) -> (right_control).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -203,15 +183,20 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "right_command",
+                                        "key_code": "right_control",
                                         "lazy": true
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "escape"
                                     }
                                 ]
                             }
                         ]
                     },
                     {
-                        "description": "(d + f) -> (left_command).",
+                        "description": "(d + f) -> (left_control).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -232,70 +217,7 @@
                                 },
                                 "to": [
                                     {
-                                        "key_code": "left_command",
-                                        "lazy": true
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(s + f) -> (left_control), (escape IF ALONE).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "s"
-                                        },
-                                        {
-                                            "key_code": "f"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
                                         "key_code": "left_control",
-                                        "lazy": true
-                                    }
-                                ],
-                                "to_if_alone": [
-                                    {
-                                        "key_code": "escape"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                        "description": "(j + l) -> (right_control), (escape IF ALONE).",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "simultaneous": [
-                                        {
-                                            "key_code": "j"
-                                        },
-                                        {
-                                            "key_code": "l"
-                                        }
-                                    ],
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "key_code": "right_control",
                                         "lazy": true
                                     }
                                 ],
