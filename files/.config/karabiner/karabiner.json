@@ -258,7 +258,7 @@
                         ]
                     },
                     {
-                        "description": "(s + d) -> (left_control), (escape IF ALONE).",
+                        "description": "(s + f) -> (left_control), (escape IF ALONE).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -268,7 +268,7 @@
                                             "key_code": "s"
                                         },
                                         {
-                                            "key_code": "d"
+                                            "key_code": "f"
                                         }
                                     ],
                                     "modifiers": {
@@ -292,14 +292,14 @@
                         ]
                     },
                     {
-                        "description": "(k + l) -> (right_control).",
+                        "description": "(j + l) -> (right_control).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": {
                                     "simultaneous": [
                                         {
-                                            "key_code": "k"
+                                            "key_code": "j"
                                         },
                                         {
                                             "key_code": "l"
