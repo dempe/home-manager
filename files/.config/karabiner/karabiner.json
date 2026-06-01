@@ -11,6 +11,45 @@
                 },
                 "rules": [
                     {
+                        "description": "(left_control + return_or_enter) -> (numbers_and_symbols layer).",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "simultaneous": [
+                                        {
+                                            "key_code": "left_control"
+                                        },
+                                        {
+                                            "key_code": "return_or_enter"
+                                        }
+                                    ],
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "name": "numbers_and_symbols",
+                                            "value": 1
+                                        }
+                                    }
+                                ],
+                                "to_after_key_up": [
+                                    {
+                                        "set_variable": {
+                                            "name": "numbers_and_symbols",
+                                            "value": 0
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "(shift + japanese_kana) -> (delete_forward)",
                         "manipulators": [
                             {
@@ -66,7 +105,7 @@
                         ]
                     },
                     {
-                        "description": "(japanese_eisuu) -> (eisuu_layer variable) ON Apple Magic Keyboard.",
+                        "description": "(japanese_eisuu) -> (left_command) ON Apple Magic Keyboard.",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -81,27 +120,11 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "japanese_eisuu",
-                                    "modifiers": {
-                                        "optional": [
-                                            "any"
-                                        ]
-                                    }
+                                    "key_code": "japanese_eisuu"
                                 },
                                 "to": [
                                     {
-                                        "set_variable": {
-                                            "name": "eisuu_layer",
-                                            "value": 1
-                                        }
-                                    }
-                                ],
-                                "to_after_key_up": [
-                                    {
-                                        "set_variable": {
-                                            "name": "eisuu_layer",
-                                            "value": 0
-                                        }
+                                        "key_code": "left_command"
                                     }
                                 ]
                             }
@@ -353,14 +376,14 @@
                         ]
                     },
                     {
-                        "description": "(eisuu_layer + semicolon) -> (0).",
+                        "description": "(numbers_and_symbols + semicolon) -> (0).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -536,14 +559,14 @@
                         ]
                     },
                     {
-                        "description": "(eisuu_layer + quote) -> (hyphen).",
+                        "description": "(numbers_and_symbols + quote) -> (hyphen).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -652,14 +675,14 @@
                         ]
                     },
                     {
-                        "description": "(eisuu_layer + u) -> (open_bracket).",
+                        "description": "(numbers_and_symbols + u) -> (open_bracket).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -680,14 +703,14 @@
                         ]
                     },
                     {
-                        "description": "(eisuu_layer + i) -> (close_bracket).",
+                        "description": "(numbers_and_symbols + i) -> (close_bracket).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -708,14 +731,14 @@
                         ]
                     },
                     {
-                        "description": "(eisuu_layer + home row) -> (digits).",
+                        "description": "(numbers_and_symbols + home row) -> (digits).",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -738,7 +761,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -761,7 +784,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -784,7 +807,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -807,7 +830,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -830,7 +853,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -853,7 +876,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -876,7 +899,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
@@ -899,7 +922,7 @@
                                 "conditions": [
                                     {
                                         "type": "variable_if",
-                                        "name": "eisuu_layer",
+                                        "name": "numbers_and_symbols",
                                         "value": 1
                                     }
                                 ],
