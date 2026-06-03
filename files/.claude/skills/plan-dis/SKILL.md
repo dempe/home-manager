@@ -24,7 +24,7 @@ This phase SHALL:
 - Discover relevant technical and architectural context.
 - Produce the initial planning artifacts.
 
-This phase MUST end after persisting `discovery.md`.
+This phase MUST end after persisting `01-discovery.md`.
 
 ## Directory Structure
 
@@ -34,7 +34,7 @@ The assistant MUST derive `{plan-name}` from the user request.
 
 ## Output File
 
-This phase MUST write: `.agents/plans/{plan-name}/discovery.md`
+This phase MUST write: `.agents/plans/{plan-name}/01-discovery.md`
 
 If the file already exists, the assistant MUST ask the user whether the discovery phase should be overwritten.
 
@@ -97,7 +97,7 @@ Each assumption MUST:
 
 ## Completion
 
-After writing `discovery.md`, the assistant MUST:
+After writing `01-discovery.md`, the assistant MUST:
 
 * Confirm the file path.
 * Summarize discoveries briefly.
