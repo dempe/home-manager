@@ -82,7 +82,9 @@ All phases MUST:
 * Include a brief description of the phase's goal.
 * Be checkboxes.
 
-## Tasks Section
+### Tasks Section
+
+A task is anything required to meet the stated requirements in `01-discovery.md`. A task MAY be a dependency, code change, artefact, etc.
 
 All implementation tasks MUST:
 
@@ -90,15 +92,9 @@ All implementation tasks MUST:
 * Be labeled `T0` through `Tn`.
 * Be grouped according to phase where each phase is a separate subheading.
 
-## Dependencies Section
+### Risks Section
 
-A bulleted list of dependencies, where each dependency MUST:
-
-* Be labeled `D0`, `D1`, through `Dn`.
-
-## Risks Section
-
-A bulleted list of risks, such taht each risk MUST:
+A bulleted list of risks, such that each risk MUST:
 
 * Be labeled `K0`, `K1`, through `Kn`.
 

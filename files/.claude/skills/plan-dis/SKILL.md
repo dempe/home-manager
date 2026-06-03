@@ -3,7 +3,7 @@ name: plan-dis
 description: Discover and document project requirements and context. This phase MUST create the planning directory structure and discovery artifact only.
 ---
 
-# Discovery Phase
+# Discovery
 
 Begin by considering $ARGUMENTS as the initial problem statement.
 
@@ -11,10 +11,15 @@ If no arguments were provided, the assistant MUST ask the user to describe the p
 
 The assistant MUST NOT perform implementation planning, verification planning, or execution during this phase.
 
+The assistant MUST ask the user for any and all primary sources (documentation, code, statements, etc.) related to the project.
+
+Any OPEN QUESTIONS MUST be addressed before planning begins.
+
 ## Purpose
 
 This phase SHALL:
 - Discover requirements.
+- Resolve or address open questions
 - Discover constraints.
 - Discover relevant technical and architectural context.
 - Produce the initial planning artifacts.
