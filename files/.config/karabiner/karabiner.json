@@ -491,7 +491,7 @@
                         ]
                     },
                     {
-                        "description": "(right_command) -> (numbers_and_symbols layer), (escape IF ALONE).",
+                        "description": "(right_command) -> (numbers_and_symbols layer).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -517,11 +517,6 @@
                                             "name": "numbers_and_symbols",
                                             "value": 0
                                         }
-                                    }
-                                ],
-                                "to_if_alone": [
-                                    {
-                                        "key_code": "escape"
                                     }
                                 ]
                             }
