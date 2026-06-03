@@ -11,6 +11,27 @@
                 },
                 "rules": [
                     {
+                        "description": "(delete_or_backspace) -> (no-op).",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "delete_or_backspace",
+                                    "modifiers": {
+                                        "optional": [
+                                            "any"
+                                        ]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "vk_none"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "(shift + japanese_kana) -> (delete_forward)",
                         "manipulators": [
                             {
