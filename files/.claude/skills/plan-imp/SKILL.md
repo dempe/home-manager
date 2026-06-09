@@ -11,13 +11,13 @@ If no argument was provided, the assistant MUST ask for the plan directory path 
 
 ## Required Inputs
 
-The assistant MUST verify that the following file exists: `.agents/plans/{plan-name}/01-discovery.md`.
+The assistant MUST verify that the following file exists: `.agents/plans/{plan-name}/01-scope.md`.
 
 If the discovery artifact does not exist, the assistant MUST abort and instruct the user to complete the discovery phase first.
 
 ## Immutable Inputs
 
-The assistant MUST treat `01-discovery.md` as immutable.
+The assistant MUST treat `01-scope.md` as immutable.
 
 The assistant MUST NOT:
 
@@ -84,7 +84,7 @@ All phases MUST:
 
 ### Tasks Section
 
-A task is anything required to meet the stated requirements in `01-discovery.md`. A task MAY be a dependency, code change, artefact, etc.
+A task is anything required to meet the stated requirements in `01-scope.md`. A task MAY be a dependency, code change, artefact, etc.
 
 All implementation tasks MUST:
 
