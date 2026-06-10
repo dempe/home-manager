@@ -13,16 +13,20 @@ If no argument was provided, the assistant MUST ask for the plan directory path 
 
 The assistant MUST verify that the following files exists:
 
-- `.agents/plans/{plan-name}/01-discovery.md`
+- `.agents/plans/{plan-name}/01-scope.md`
 - `.agents/plans/{plan-name}/02-implementation.md`
 
 If either the discovery artifact or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective phase(s) first.
 
+## Optional Inputs
+
+There MAY exist a file, `.agents/plans/{plan-name}/03-findings.md`.  If that file exists, the agent MUST treat it as an append-only artifact.
+
 ## Immutable Inputs
 
-The assistant MUST treat `01-discovery.md` as immutable.
+The assistant MUST treat `01-scope.md` as immutable.
 
-The assistant MUST treat `02-implementation.md` as immutable EXCEPT for checkboxes. Checking check boxes is OK.
+The assistant MUST treat `02-implementation.md` as immutable EXCEPT for checkboxes. Checking check boxes is OK, and, in fact, the agent MUST check the boxes as it completes them.
 
 If discovery or implementation defects are identified, the assistant MUST:
 
@@ -35,7 +39,7 @@ This phase SHALL:
 
 * Complete the work laid out in `.agents/plans/{plan-name}/02-implementation.md`.
 * Complete work based on distinct phases and tasks.
-* This phase MAY produce a file with a bulleted list of findings, `.agents/plans/{plan-name}/03-findings.md`, IF it discovers things not present in either `01-discovery.md` or `02-implementation.md`.
+* This phase MAY produce or append to a file with a bulleted list of findings, `.agents/plans/{plan-name}/03-findings.md`, IF it discovers things not present in either `01-scope.md` or `02-implementation.md`.
 
 This phase ends after all tasks for all phases in `02-implementation.md` are complete.
 
