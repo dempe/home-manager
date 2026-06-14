@@ -30,7 +30,7 @@ The assistant MUST treat `02-implementation.md` as immutable EXCEPT for checkbox
 
 If discovery or implementation defects are identified, the assistant MUST:
 
-1. Append these discoveries to `.agents/plans{plan-name}/03-findings.md` as a bulleted it list.  The assisstant MUST create this file if it does not exist yet.
+1. Append these discoveries to `.agents/plans/{plan-name}/03-findings.md` as a bulleted it list.  The assisstant MUST create this file if it does not exist yet.
 2. Ask the user to revisit the respective phase separately.
 
 ## Purpose
