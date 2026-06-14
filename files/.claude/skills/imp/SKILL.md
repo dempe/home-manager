@@ -72,5 +72,5 @@ When a discovery is identified, the agent MUST classify it as:
 Implementation is complete when:
 
 - Every checkbox in 02-implementation.md is checked.
-- All tests introduced during implementation pass.
+- All tests introduced during implementation pass, and all relevant existing tests continue to pass.
 - Any discoveries have been recorded in 03-findings.md.
