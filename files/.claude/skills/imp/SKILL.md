@@ -24,27 +24,25 @@ There MAY exist a file, `.agents/plans/{plan-name}/03-findings.md`.  If that fil
 
 ## Immutable Inputs
 
-The assistant MUST treat `01-scope.md` as immutable.
+The assistant MUST treat the following input artifacts as immutable:
 
-The assistant MUST treat `02-implementation.md` as immutable EXCEPT for checkboxes. The agent MUST check the boxes as it completes them.
-
-If discovery or implementation defects are identified, the assistant MUST:
-
-1. Append these discoveries to `.agents/plans/{plan-name}/03-findings.md` as a bulleted it list.  The assisstant MUST create this file if it does not exist yet.
-2. Ask the user to revisit the respective phase separately.
+- `01-scope.md`
+- `02-implementation.md` (EXCEPT for checkboxes)
 
 ## Purpose
 
-This phase SHALL:
+For each implementation task, the agent MUST:
 
-* Complete the work laid out in `.agents/plans/{plan-name}/02-implementation.md`.
-* Use red/green/refactor TDD to implement each task.
-* Each task's test MUST pass before moving on to the next test/task combo.
-* This phase MAY produce or append to a file with a bulleted list of findings, `.agents/plans/{plan-name}/03-findings.md`, IF it discovers things not present in either `01-scope.md` or `02-implementation.md`.
-* End after all tasks for all phases in `02-implementation.md` are complete.
+1. Create or identify a failing test.
+2. Implement the minimum change required.
+3. Verify the test passes.
+4. Refactor if appropriate.
+5. Verify all relevant tests pass.
+
+If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
 ## Output Files
 
-If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
-
-If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
+- If the agent discovers anything 1) relevant but not accounted for in either 01-scope.md or 02-implementation.md or 2) directly deviates from the scope or plan, those findings MUST be recorded in `.agents/plans/{plan-name}/03-findings.md` as a bulleted it list.
+- If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
+- If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
