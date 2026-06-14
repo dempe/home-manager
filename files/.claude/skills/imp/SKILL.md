@@ -29,6 +29,12 @@ The assistant MUST treat the following input artifacts as immutable:
 - `01-scope.md`
 - `02-implementation.md` (EXCEPT for checkboxes)
 
+## Standard Output Files Independent of Implementation
+
+- Any discoveries not accounted for in the scope or implementation plan MUST be written to `.agents/plans/{plan-name}/03-findings.md` as a bulleted list.
+- If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
+- If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
+
 ## Purpose
 
 For each implementation task, the agent MUST:
@@ -41,11 +47,23 @@ For each implementation task, the agent MUST:
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
-## Output Files
+## Disoveries
 
-- Any discoveries not accounted for in the scope or implementation plan MUST be written to `.agents/plans/{plan-name}/03-findings.md` as a bulleted list.
-- If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
-- If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
+When a discovery is identified, the agent MUST classify it as:
+
+1. Non-actionable
+   - Record the finding.
+   - Continue implementation.
+
+2. Actionable and required to complete an existing task
+   - Record the finding.
+   - Perform the work required.
+   - Continue implementation.
+
+3. Actionable and outside the approved scope
+   - Record the finding.
+   - Halt implementation.
+   - Request a new scope or implementation phase.
 
 ## Completion
 
