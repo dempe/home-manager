@@ -47,6 +47,8 @@ For each implementation task, the agent MUST:
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
+After completing a task and verifying all relevant tests pass, the corresponding checkbox in 02-implementation.md MUST be checked before proceeding to the next task.
+
 ## Disoveries
 
 When a discovery is identified, the agent MUST classify it as:
