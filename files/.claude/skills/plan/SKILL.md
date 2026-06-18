@@ -59,7 +59,7 @@ The implementation file MUST conform to the following example format:
 --- 
 stage: execution
 name: {plan-name}
-date: YYYY-MM-DD hh:mm:ss
+date: YYYY-MM-DD HH:mm:ss
 --- 
 
 ## Summary
@@ -117,6 +117,7 @@ Installing software dependencies (packages, libraries, toolchains) MUST be captu
 A bulleted list of risks, such that each risk MUST:
 
 * Be labeled `IR0`, `IR1`, through `IRn`.
+* Describe the potential impact if the risk materializes.
 ```
 
 ## Completion
