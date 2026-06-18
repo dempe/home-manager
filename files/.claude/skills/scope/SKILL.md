@@ -72,10 +72,8 @@ Each requirement MUST:
 
 * Use RFC 2119 terminology.
 * Be labeled `FR0`, `FR1`, through `FRn` for functional requirements, and `NFR0`, `NFR1`, through `NFRn` for non-functional requirements.
-
-You MAY specify a requirement as a unit test signature IF applicable.  Any unit test signatures are implied "MUST" syntax.
-
-You MUST separate requirements into functional and non-functional requirements.
+* Be as **atomic** as possible. This makes them individually testable, traceable, and can be accepted/rejected independently; bundled requirements hide scope and make verification ambiguous. Be very wary of the word "and" in your stated requirement.
+* Be separated cleanly into functional and non-functional.
 
 ### Functional
 

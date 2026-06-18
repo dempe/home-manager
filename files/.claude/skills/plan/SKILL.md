@@ -80,8 +80,8 @@ All phases MUST:
 * Include a brief description of the phase's goal.
 * Be checkboxes.
 
-- [ ] **Phase A**: {description}
-- [ ] **Phase B**: {description}
+- [ ] **Phase A**: {name} -- {description}
+- [ ] **Phase B**: {name} -- {description}
 ... etc.
 
 ## Tasks
@@ -96,15 +96,15 @@ All implementation tasks MUST:
 * Include a brief description of the work to be done.
 * Reference the requirement(s) it satisfies (e.g., `FR0`, `NFR1`).
 
-### Phase A
+### Phase A: {name}
 
-- [ ] **T0** (satisfies FR0): {description}
-- [ ] **T1** (satisfies NFR1): {description}
+- [ ] **T0** (FR0): {description}
+- [ ] **T1** (NFR1): {description}
 
-### Phase B 
+### Phase B: {name}
 
-- [ ] **T2** (satisfies FR22): {description}
-- [ ] **T3** (satisfies NFR11): {description}
+- [ ] **T2** (FR22): {description}
+- [ ] **T3** (NFR11): {description}
 
 ## Dependencies
 
