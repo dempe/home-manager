@@ -23,8 +23,8 @@ The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immuta
 ## Standard Output Files Independent of Implementation
 
 - Any discoveries not accounted for in the scope or implementation plan MUST be recorded in `.agents/plans/{plan-name}/03-findings.md` per the Discoveries section below.
-- If this stage requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
-- If this stage requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
+- If this stage requires ANY temporary scripts, these scripts MUST be written to `.agents/{plan-name}/artifacts/scripts/`.
+- If this stage requires ANY temporary data or measurements, these data MUST be written to `.agents/{plan-name}/artifacts/data/`.
 
 ## TDD-driven Implementation
 
@@ -69,12 +69,13 @@ Records are immutable once accepted: to change a decision, add a new ADR that su
 
 ### ADR File Format:
 
-````
 ```
+---
 title: {title}
 status: {proposed, accepted, rejected, deprecated, superseded}
 superseded_by: {NNNN}
-```
+---
+
 # Context
 
 What motivates this decision?
@@ -86,7 +87,7 @@ What are we proposing and/or implementing?
 # Consequences
 
 What becomes easier or more difficult to do because of this change?
-````
+```
 
 ### ADR Filename Convention
 
