@@ -57,7 +57,7 @@ The implementation file MUST conform to the following example format:
 
 ```
 --- 
-stage: execution
+stage: plan
 name: {plan-name}
 date: YYYY-MM-DD HH:mm:ss
 --- 

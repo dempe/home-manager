@@ -57,7 +57,7 @@ The scope artefact MUST conform to the following format:
 
 ```
 --- 
-stage: scoping
+stage: scope
 name: {plan-name}
 date: YYYY-MM-DD HH:mm:ss 
 --- 
