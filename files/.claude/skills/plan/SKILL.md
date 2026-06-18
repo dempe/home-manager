@@ -53,21 +53,24 @@ The assistant MUST collaborate with the user regarding:
 
 ## File Format
 
-The implementation file MUST contain the following `##` headings:
+The implementation file MUST conform to the following example format:
 
-* `Summary`
-* `Architecture`
-* `Implementation Phases`
-* `Tasks`
-* `Dependencies`
-* `Risks`
+```
+--- 
+stage: execution
+name: {plan-name}
+date: YYYY-MM-DD hh:mm:ss
+--- 
 
-### Summary Section
+## Summary
 
 A 1 - 3 sentence overview of the proposed solution.
 
+## Architecture
 
-### Implementation Phases
+High-level overview of the proposed architecture.
+
+## Phases
 
 A list of major implementation phases. It MAY be only one phase if the project is sufficiently simple.
 
@@ -77,9 +80,13 @@ All phases MUST:
 * Include a brief description of the phase's goal.
 * Be checkboxes.
 
-### Tasks Section
+- [ ] **Phase A**: {description}
+- [ ] **Phase B**: {description}
+... etc.
 
-A task is anything required to meet the stated requirements in `01-scope.md`. A task MAY be a dependency, code change, artefact, etc.
+## Tasks
+
+A task is anything required to meet the stated requirements in `01-scope.md`. A task MAY be a dependency, code change, artifact, etc.
 
 All implementation tasks MUST:
 
@@ -89,17 +96,28 @@ All implementation tasks MUST:
 * Include a brief description of the work to be done.
 * Reference the requirement(s) it satisfies (e.g., `FR0`, `NFR1`).
 
-### Dependencies Section
+### Phase A
+
+- [ ] **T0** (satisfies FR0): {description}
+- [ ] **T1** (satisfies NFR1): {description}
+
+### Phase B 
+
+- [ ] **T2** (satisfies FR22): {description}
+- [ ] **T3** (satisfies NFR11): {description}
+
+## Dependencies
 
 A dependency graph describing the inter-task ordering constraints. Each entry MUST reference task labels (`T0`, `T1`, etc.) and describe the blocking relationship.
 
 Installing software dependencies (packages, libraries, toolchains) MUST be captured as tasks in the Tasks section, not here.
 
-### Risks Section
+## Risks
 
 A bulleted list of risks, such that each risk MUST:
 
 * Be labeled `IR0`, `IR1`, through `IRn`.
+```
 
 ## Completion
 
@@ -109,4 +127,4 @@ After writing `02-implementation.md`, the assistant MUST:
 * Summarize the implementation approach briefly.
 * STOP.
 
-The assistant MUST NOT proceed into verification planning or execution.
+The assistant MUST NOT proceed into verification planning or execution of the proposed plan.
