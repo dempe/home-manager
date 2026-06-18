@@ -7,13 +7,11 @@ description: Discover and document project requirements and context based on use
 
 The goal of this skill is to take a loosely specified problem (given in `./.agents/plans/{plan-name}/00-problem.md`), and generate a more formal specification of the problem in terms of function and non-functional requirements and context (which MAY include an existing codebase).
 
-A slug should be passed to $ARGUMENTS.  Let's call it `{plan-name}`. Use that slug to find a file, `./.agents/plans/{plan-name}/00-problem.md`.
+A slug should be derived from the user's request.  Let's call it `{plan-name}`. Use that slug to find a file, `./.agents/plans/{plan-name}/00-problem.md`.
 
 If no arguments were provided, the assistant MUST ask the user to describe the project goal before proceeding.
 
 The assistant MUST NOT perform implementation planning, verification planning, or execution during this phase.
-
-Any OPEN QUESTIONS MUST be addressed before planning begins.
 
 ## Purpose
 
@@ -48,7 +46,7 @@ The assistant MUST work collaboratively with the user to understand:
 * Constraints.
 * Existing codebase context.
 * Architectural considerations.
-* Known risks or assumptions.
+* Known assumptions.
 
 The assistant SHOULD ask clarifying questions when requirements are ambiguous or incomplete.
 
@@ -60,6 +58,7 @@ The discovery file MUST contain the following `##` headings:
 * `Requirements`
 * `Context`
 * `Constraints`
+* `Risks`
 * `Assumptions`
 
 ### Summary Section
@@ -71,7 +70,7 @@ Provide a 1 - 3 sentence overview of the problem to be solved.
 Each requirement MUST:
 
 * Use RFC 2119 terminology.
-* Be labeled `R0`, `R1`, through `Rn`.
+* Be labeled `FR0`, `FR1`, through `FRn` for functional requirements, and `NFR0`, `NFR1`, through `NFRn` for non-functional requirements.
 
 You MAY specify a requirement as a unit test signature IF applicable.  Any unit test signatures are implied "MUST" syntax.
 
@@ -90,6 +89,13 @@ Each constraint MUST:
 
 * Use RFC 2119 terminology.
 * Be labeled `C0`, `C1`, through `Cn`.
+
+### Risks Section
+
+Each risk MUST:
+
+* Be labeled `K0`, `K1`, through `Kn`.
+* Describe the potential impact if the risk materializes.
 
 ### Assumptions Section
 
