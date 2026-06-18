@@ -1,4 +1,4 @@
 {
-  "effortLevel": "medium",
-  "model": "opus"
+  "model": "opus",
+  "effortLevel": "medium"
 }
