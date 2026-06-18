@@ -3,7 +3,7 @@ name: execute
 description: Execute a previously defined scoping and implementation plan for a project based on a user-provided slug
 ---
 
-# Implementation Phase
+# Implementation Stage
 
 Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
@@ -16,15 +16,15 @@ The assistant MUST verify that the following files exist:
 - `.agents/plans/{plan-name}/01-scope.md`
 - `.agents/plans/{plan-name}/02-implementation.md`
 
-If either the scope or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective phase(s) first.
+If either the scope or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
 
 The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immutable (EXCEPT for checkboxes in `02-implementation.md`).
 
 ## Standard Output Files Independent of Implementation
 
 - Any discoveries not accounted for in the scope or implementation plan MUST be recorded in `.agents/plans/{plan-name}/03-findings.md` per the Discoveries section below.
-- If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
-- If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
+- If this stage requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
+- If this stage requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
 
 ## TDD-driven Implementation
 
@@ -55,7 +55,7 @@ Additionally, the agent MUST classify the finding as:
    - Continue implementation.
 3. Actionable and outside the approved scope
    - Halt implementation.
-   - Request a new scope or implementation phase.
+   - Request a new scope or implementation stage.
 
 ## Architecture Decision Records 
 

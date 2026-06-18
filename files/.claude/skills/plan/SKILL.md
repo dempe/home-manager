@@ -1,9 +1,9 @@
 ---
 name: plan
-description: Produce a detailed implementation plan from an existing discovery artifact. This phase MUST NOT modify discovery artifacts and MUST NOT begin implementation.
+description: Produce a detailed implementation plan from an existing discovery artifact. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
 ---
 
-# Implementation Planning Phase
+# Planning Stage
 
 Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
@@ -13,7 +13,7 @@ If no argument was provided, the assistant MUST ask for the plan directory path 
 
 The assistant MUST verify that the following file exists: `.agents/plans/{plan-name}/01-scope.md`.
 
-If the discovery artifact does not exist, the assistant MUST abort and instruct the user to complete the discovery phase first.
+If the discovery artifact does not exist, the assistant MUST abort and instruct the user to complete the scoping stage first.
 
 ## Immutable Inputs
 
@@ -21,22 +21,22 @@ The assistant MUST treat `01-scope.md` as immutable.
 
 The assistant MUST NOT modify scope in any way.
 
-If defects in the scope are identified, the assistant MUST ask the user to revisit the scoping phase separately.
+If defects in the scope are identified, the assistant MUST ask the user to revisit the scoping stage separately.
 
 ## Purpose
 
-This phase SHALL:
+This stage SHALL:
 
 * Design a viable implementation strategy.
 * Break work into phases and tasks.
 * Identify dependencies and risks.
 * Produce implementation sequencing.
 
-This phase MUST end after persisting `02-implementation.md`.
+This stage MUST end after persisting `02-implementation.md`.
 
 ## Output File
 
-This phase MUST write: `.agents/plans/{plan-name}/02-implementation.md`.
+This stage MUST write: `.agents/plans/{plan-name}/02-implementation.md`.
 
 If the file already exists, the assistant MUST ask whether it should be overwritten.
 

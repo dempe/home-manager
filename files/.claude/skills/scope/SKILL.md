@@ -11,11 +11,11 @@ A slug should be derived from the user's request.  Let's call it `{plan-name}`. 
 
 If no arguments were provided, the assistant MUST ask the user to describe the project goal before proceeding.
 
-The assistant MUST NOT perform implementation planning, verification planning, or execution during this phase.
+The assistant MUST NOT perform implementation planning, verification planning, or execution during this stage.
 
 ## Purpose
 
-This phase SHALL:
+This stage SHALL:
 
 - Discover requirements.
 - Resolve or address open questions
@@ -23,7 +23,7 @@ This phase SHALL:
 - Discover relevant technical and architectural context.
 - Produce the initial planning artifacts.
 
-This phase MUST end after persisting `01-scope.md`.
+This stage MUST end after persisting `01-scope.md`.
 
 ## Directory Structure
 
@@ -33,9 +33,9 @@ The assistant MUST derive `{plan-name}` from the user request.
 
 ## Output File
 
-This phase MUST write: `.agents/plans/{plan-name}/01-scope.md`
+This stage MUST write: `.agents/plans/{plan-name}/01-scope.md`
 
-If the file already exists, the assistant MUST ask the user whether the discovery phase should be overwritten.
+If the file already exists, the assistant MUST ask the user whether the scoping stage should be overwritten.
 
 ## Discovery Requirements
 
