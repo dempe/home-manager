@@ -57,6 +57,20 @@ Additionally, the agent MUST classify the finding as:
    - Halt implementation.
    - Request a new scope or implementation stage.
 
+## Code and internal planning references
+
+The agent MUST ask the user if this code is being shipped to a client.
+
+IF the code is for a client, it (and any comments) MUST NOT reference internal planning documents or their identifiers — requirement IDs (`FR0`/`NFR5`), constraints (`C6`), risks (`K5`), task numbers (`T12`), or phrases like "see discovery". The client owns the code but has no knowledge of those documents (which often aren't even in source control).
+
+**Why:** Those references are meaningless and confusing to the client who receives the code. Traceability is for the developer and the user, not the deliverable.
+
+**How to apply:** Write comments that explain behavior on its own terms ("persist the mapping before redirecting so it survives a dyno restart" — not "persist the mapping (R2)"). Keep requirement traceability in the planning docs / findings files, never in source.
+
+On the other hand, IF the code is NOT for a client, but is a personal project for the user, then the agent MUST use planning references (inlcuding the plan slug as there may be other plans). For example, `improve-page-loading-speed T1: obtain PSI API key`.
+
+These references are very useful to the user, but not at all useful to a client. That is why it's imperative that the agent ASK if the project is for a client or for the user, and use internal planning references accordingly.
+
 ## Architecture Decision Records 
 
 This is the final step before completion.
