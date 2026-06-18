@@ -86,6 +86,8 @@ All implementation tasks MUST:
 * Be checkboxes.
 * Be labeled `T0` through `Tn`.
 * Be grouped according to phase where each phase is a separate subheading.
+* Include a brief description of the work to be done.
+* Reference the requirement(s) it satisfies (e.g., `FR0`, `NFR1`).
 
 ### Dependencies Section
 
