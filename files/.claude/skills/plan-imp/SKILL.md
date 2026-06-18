@@ -5,7 +5,7 @@ description: Produce a detailed implementation plan from an existing discovery a
 
 # Implementation Planning Phase
 
-Begin by considering $ARGUMENTS as a slug, `{plan-name}` to the plan directory in `./.agents/plans/{plan-name}/`.
+Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
 If no argument was provided, the assistant MUST ask for the plan directory path before proceeding.
 
@@ -19,20 +19,15 @@ If the discovery artifact does not exist, the assistant MUST abort and instruct 
 
 The assistant MUST treat `01-scope.md` as immutable.
 
-The assistant MUST NOT:
+The assistant MUST NOT modify scope in any way.
 
-* Rewrite requirements.
-* Rewrite constraints.
-* Rewrite assumptions.
-* Modify discovery artifacts in any way.
-
-If discovery defects are identified, the assistant MUST ask the user to revisit the discovery phase separately.
+If defects in the scope are identified, the assistant MUST ask the user to revisit the scoping phase separately.
 
 ## Purpose
 
 This phase SHALL:
 
-* Design a tenable implementation strategy.
+* Design a viable implementation strategy.
 * Break work into phases and tasks.
 * Identify dependencies and risks.
 * Produce implementation sequencing.
@@ -72,7 +67,7 @@ The implementation file MUST contain the following `##` headings:
 A 1 - 3 sentence overview of the proposed solution.
 
 
-### Phases Section
+### Implementation Phases
 
 A list of major implementation phases. It MAY be only one phase if the project is sufficiently simple.
 
@@ -92,11 +87,17 @@ All implementation tasks MUST:
 * Be labeled `T0` through `Tn`.
 * Be grouped according to phase where each phase is a separate subheading.
 
+### Dependencies Section
+
+A dependency graph describing the inter-task ordering constraints. Each entry MUST reference task labels (`T0`, `T1`, etc.) and describe the blocking relationship.
+
+Installing software dependencies (packages, libraries, toolchains) MUST be captured as tasks in the Tasks section, not here.
+
 ### Risks Section
 
 A bulleted list of risks, such that each risk MUST:
 
-* Be labeled `K0`, `K1`, through `Kn`.
+* Be labeled `IR0`, `IR1`, through `IRn`.
 
 ## Completion
 
