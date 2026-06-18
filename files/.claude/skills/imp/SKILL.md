@@ -18,16 +18,7 @@ The assistant MUST verify that the following files exists:
 
 If either the scope or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective phase(s) first.
 
-## Optional Inputs
-
-There MAY exist a file, `.agents/plans/{plan-name}/03-findings.md`.  If that file exists, the agent MUST treat it as an append-only artifact.
-
-## Immutable Inputs
-
-The assistant MUST treat the following input artifacts as immutable:
-
-- `01-scope.md`
-- `02-implementation.md` (EXCEPT for checkboxes)
+The assistant MUST treat both `01-scope.md` and `02-implementation.md` (EXCEPT for checkboxes).
 
 ## Standard Output Files Independent of Implementation
 
@@ -35,7 +26,7 @@ The assistant MUST treat the following input artifacts as immutable:
 - If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
 - If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
 
-## Purpose
+## TDD-driven Implementation
 
 For each implementation task, the agent MUST:
 
@@ -51,21 +42,63 @@ After completing a task and verifying all relevant tests pass, the corresponding
 
 ## Disoveries
 
-When a discovery is identified, the agent MUST classify it as:
+During implementation, when a discovery is identified that is not accounted for in either `01-scope.md` or `02-implementation.md`, the agent MUST record the finding in `03-findings.md`along with the item that it contradicts (if it exists).
+
+Additionally, the agent MUST classify the finding as:
 
 1. Non-actionable
-   - Record the finding.
-   - Continue implementation.
-
+   - Continue implementation after recording it.
 2. Actionable and required to complete an existing task
-   - Record the finding.
    - Perform the work required.
    - Continue implementation.
-
 3. Actionable and outside the approved scope
-   - Record the finding.
    - Halt implementation.
    - Request a new scope or implementation phase.
+
+## Architecture Decision Records 
+
+This is the final step before completion.
+
+Create the directory, `./docs/adr/`, if it does not yet exist.
+
+Each file here records one **non-obvious** design decision — the kind of choice whose rationale isn't apparent from the code alone and that a future maintainer would otherwise have to reverse-engineer (or worse, "fix" by reverting).
+
+Records are immutable once accepted: to change a decision, add a new ADR that supersedes the old one (note it in both).
+
+### ADR File Format:
+
+````
+```
+title: {title}
+status: {proposed, accepted, rejected, deprecated, superseded}
+superseded_by: {NNNN}
+```
+# Context
+
+What motivates this decision?
+
+# Decision
+
+What are we proposing and/or implementing?
+
+# Consequences
+
+What becomes easier or more difficult to do because of this change?
+````
+
+### ADR Filename Convention
+
+Each ADR filename MUST
+
+- Start with 4 digits that indicate its number.
+- Use all lowercase letters.
+- Be joined by hyphens.
+- Use the `.md` file extension.
+
+E.g.,
+
+- `0001-successurl-as-proof-of-payment.md`
+- `0002-draft-order-creation.md`
 
 ## Completion
 
@@ -74,3 +107,4 @@ Implementation is complete when:
 - Every checkbox in 02-implementation.md is checked.
 - All tests introduced during implementation pass, and all relevant existing tests continue to pass.
 - Any discoveries have been recorded in 03-findings.md.
+- ADRs have been created for all relevant decisions.
