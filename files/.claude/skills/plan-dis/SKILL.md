@@ -1,9 +1,9 @@
 ---
 name: plan-dis
-description: Discover and document project requirements and context based on user-provided Markdown file
+description: Scope and document project requirements and context based on user-provided Markdown file
 ---
 
-# Discovery
+# Scope
 
 The goal of this skill is to take a loosely specified problem (given in `./.agents/plans/{plan-name}/00-problem.md`), and generate a more formal specification of the problem in terms of function and non-functional requirements and context (which MAY include an existing codebase).
 
@@ -16,6 +16,7 @@ The assistant MUST NOT perform implementation planning, verification planning, o
 ## Purpose
 
 This phase SHALL:
+
 - Discover requirements.
 - Resolve or address open questions
 - Discover constraints.
@@ -52,14 +53,18 @@ The assistant SHOULD ask clarifying questions when requirements are ambiguous or
 
 ## File Format
 
-The discovery file MUST contain the following `##` headings:
+The scope artefact MUST conform to the following format:
 
-* `Summary`
-* `Requirements`
-* `Context`
-* `Constraints`
-* `Risks`
-* `Assumptions`
+```
+## Summary
+## Requirements
+### Functional Requirements
+### Non-Functional Requirements
+## Context
+## Constraints
+## Risks
+## Assumptions
+```
 
 ### Summary Section
 
