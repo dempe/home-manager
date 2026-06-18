@@ -56,21 +56,17 @@ The assistant SHOULD ask clarifying questions when requirements are ambiguous or
 The scope artefact MUST conform to the following format:
 
 ```
-## Summary
-## Requirements
-### Functional Requirements
-### Non-Functional Requirements
-## Context
-## Constraints
-## Risks
-## Assumptions
-```
+--- 
+stage: scoping
+name: {plan-name}
+date: YYYY-MM-DD HH:mm:ss 
+--- 
 
-### Summary Section
+## Summary
 
 Provide a 1 - 3 sentence overview of the problem to be solved.
 
-### Requirements Section
+## Requirements
 
 Each requirement MUST:
 
@@ -81,32 +77,37 @@ You MAY specify a requirement as a unit test signature IF applicable.  Any unit 
 
 You MUST separate requirements into functional and non-functional requirements.
 
-## Context Section
+### Functional
+
+### Non-Functional
+
+## Context
 
 Provide any background information, which MAY include:
 
 * Existing codebase
 * Relevant information regarding the problem domain
 
-### Constraints Section
+## Constraints
 
 Each constraint MUST:
 
 * Use RFC 2119 terminology.
 * Be labeled `C0`, `C1`, through `Cn`.
 
-### Risks Section
+## Risks
 
 Each risk MUST:
 
 * Be labeled `K0`, `K1`, through `Kn`.
 * Describe the potential impact if the risk materializes.
 
-### Assumptions Section
+## Assumptions
 
 Each assumption MUST:
 
 * Be labeled `A0`, `A1` through `An`.
+```
 
 ## Completion
 
