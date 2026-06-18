@@ -1,5 +1,5 @@
 ---
-name: imp
+name: execute
 description: Execute a previously defined scoping and implementation plan for a project based on a user-provided slug
 ---
 

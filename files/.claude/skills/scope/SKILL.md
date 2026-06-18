@@ -1,5 +1,5 @@
 ---
-name: plan-dis
+name: scope
 description: Scope and document project requirements and context based on user-provided Markdown file
 ---
 

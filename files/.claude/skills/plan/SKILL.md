@@ -1,5 +1,5 @@
 ---
-name: plan-imp
+name: plan
 description: Produce a detailed implementation plan from an existing discovery artifact. This phase MUST NOT modify discovery artifacts and MUST NOT begin implementation.
 ---
 
