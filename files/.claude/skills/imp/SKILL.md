@@ -5,28 +5,30 @@ description: Execute a previously defined scoping and implementation plan for a 
 
 # Implementation Phase
 
-Begin by considering $ARGUMENTS as a slug, `{plan-name}`, to the plan directory in `./.agents/plans/{plan-name}/`.
+Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
 If no argument was provided, the assistant MUST ask for the plan directory path before proceeding.
 
 ## Required Inputs
 
-The assistant MUST verify that the following files exists:
+The assistant MUST verify that the following files exist:
 
 - `.agents/plans/{plan-name}/01-scope.md`
 - `.agents/plans/{plan-name}/02-implementation.md`
 
 If either the scope or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective phase(s) first.
 
-The assistant MUST treat both `01-scope.md` and `02-implementation.md` (EXCEPT for checkboxes).
+The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immutable (EXCEPT for checkboxes in `02-implementation.md`).
 
 ## Standard Output Files Independent of Implementation
 
-- Any discoveries not accounted for in the scope or implementation plan MUST be written to `.agents/plans/{plan-name}/03-findings.md` as a bulleted list.
+- Any discoveries not accounted for in the scope or implementation plan MUST be recorded in `.agents/plans/{plan-name}/03-findings.md` per the Discoveries section below.
 - If this phase requires ANY temporary scripts, these scripts MUST be written to `./projects/{plan-name}/scripts/`.
 - If this phase requires ANY temporary data or measurements, these data MUST be written to `./projects/{plan-name}/data/`.
 
 ## TDD-driven Implementation
+
+The agent MUST respect the ordering constraints defined in the Dependencies section of `02-implementation.md`. Phases MUST be completed sequentially, and tasks within each phase MUST be executed in dependency order.
 
 For each implementation task, the agent MUST:
 
@@ -40,9 +42,9 @@ If no automated test can reasonably be created, document the reason and perform 
 
 After completing a task and verifying all relevant tests pass, the corresponding checkbox in 02-implementation.md MUST be checked before proceeding to the next task.
 
-## Disoveries
+## Discoveries
 
-During implementation, when a discovery is identified that is not accounted for in either `01-scope.md` or `02-implementation.md`, the agent MUST record the finding in `03-findings.md`along with the item that it contradicts (if it exists).
+During implementation, when a discovery is identified that is not accounted for in either `01-scope.md` or `02-implementation.md`, the agent MUST record the finding in `03-findings.md` along with the item that it contradicts (if it exists).
 
 Additionally, the agent MUST classify the finding as:
 
@@ -59,7 +61,7 @@ Additionally, the agent MUST classify the finding as:
 
 This is the final step before completion.
 
-Create the directory, `./docs/adr/`, if it does not yet exist.
+Create the directory, `./docs/adr/` (relative to the project root), if it does not yet exist.
 
 Each file here records one **non-obvious** design decision — the kind of choice whose rationale isn't apparent from the code alone and that a future maintainer would otherwise have to reverse-engineer (or worse, "fix" by reverting).
 
