@@ -5,11 +5,11 @@ description: Scope and document project requirements and context based on user-p
 
 # Scope
 
-The goal of this skill is to take a loosely specified problem (given in `./.agents/plans/{plan-name}/00-problem.md`), and generate a more formal specification of the problem in terms of function and non-functional requirements and context (which MAY include an existing codebase).
+The goal of this skill is to take a loosely specified problem, and generate a more formal specification of the problem in terms of function and non-functional requirements and context (which MAY include an existing codebase).
 
-A slug should be derived from the user's request.  Let's call it `{plan-name}`. Use that slug to find a file, `./.agents/plans/{plan-name}/00-problem.md`.
+A slug should be derived from the user's request.  Let's call it `{plan-name}`. Use that slug to find a file, `./.agents/plans/{plan-name}/00-problem.md`. Alternatively, there may be a `resources` directory with the problem description in the plan directory.
 
-If no arguments were provided, the assistant MUST ask the user to describe the project goal before proceeding.
+If no arguments were provided, the assistant MUST STOP and ask the user to describe the project goal before proceeding.
 
 The assistant MUST NOT perform implementation planning, verification planning, or execution during this stage.
 
