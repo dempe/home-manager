@@ -29,7 +29,7 @@ This stage SHALL:
 
 * Design a viable implementation strategy.
 * Break work into phases and tasks.
-* Identify dependencies and risks.
+* Identify dependencies.
 * Produce implementation sequencing.
 
 This stage MUST end after persisting `02-implementation.md`.
@@ -112,12 +112,6 @@ A dependency graph describing the inter-task ordering constraints. Each entry MU
 
 Installing software dependencies (packages, libraries, toolchains) MUST be captured as tasks in the Tasks section, not here.
 
-## Risks
-
-A bulleted list of risks, such that each risk MUST:
-
-* Be labeled `IR0`, `IR1`, through `IRn`.
-* Describe the potential impact if the risk materializes.
 ```
 
 ## Completion
