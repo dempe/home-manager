@@ -1,11 +1,13 @@
 ---
 name: dreview
-description: Review unstaged changes against the current plan for alignment, constraint violations, and creep. MUST NOT make code changes.
+description: Review changes against the current plan for alignment, constraint violations, and creep. Accepts an optional commit reference. MUST NOT make code changes.
 ---
 
 # Diff Review
 
 Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
+
+The user MAY provide an optional commit reference (branch, tag, commit hash, or `HEAD~n`). If provided, the diff compares the working tree against that reference. If omitted, the diff captures unstaged changes in the working tree.
 
 If no argument was provided, the assistant MUST ask for the plan directory path before proceeding.
 
@@ -24,7 +26,7 @@ The assistant MUST treat all inputs as immutable.
 
 ## Procedure
 
-The assistant MUST run `git diff` in the project root to capture all unstaged changes.
+The assistant MUST run `git diff <ref>` if a commit reference was provided, or `git diff` (unstaged changes) otherwise. The diff scope covers the working tree against the specified base.
 
 For each changed file, the assistant MUST:
 
