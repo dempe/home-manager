@@ -1,5 +1,5 @@
 ---
-name: plan
+name: dplan
 description: Produce a detailed implementation plan from an existing discovery artifact. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
 ---
 

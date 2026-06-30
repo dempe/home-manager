@@ -1,5 +1,5 @@
 ---
-name: execute
+name: dexecute
 description: Execute a previously defined scoping and implementation plan for a project based on a user-provided slug
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: verify
+name: dverify
 description: Verify each requirement from the scope artifact is satisfied by the implementation. MUST NOT make code changes.
 ---
 

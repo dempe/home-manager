@@ -1,5 +1,5 @@
 ---
-name: check
+name: dcheck
 description: Validate an implementation plan against its scope for requirement coverage and dependency correctness. MUST NOT modify any artifacts.
 ---
 
