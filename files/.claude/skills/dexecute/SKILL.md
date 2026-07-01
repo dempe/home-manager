@@ -7,7 +7,9 @@ description: Execute a previously defined scoping and implementation plan for a 
 
 Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
-If no argument was provided, the assistant MUST ask for the plan directory path before proceeding.
+The assistant MUST also derive a task number (e.g., `T0`, `T3`) from the user's request.
+
+If either the plan name or the task number is missing, the assistant MUST ask the user to provide both and STOP.
 
 ## Required Inputs
 
@@ -28,9 +30,9 @@ The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immuta
 
 ## TDD-driven Implementation
 
-The agent MUST respect the ordering constraints defined in the Dependencies section of `02-implementation.md`. Phases MUST be completed sequentially, and tasks within each phase MUST be executed in dependency order.
+The agent MUST locate the specified task in `02-implementation.md` and identify which requirement(s) it satisfies and which phase it belongs to. The agent MUST respect dependency ordering — all prerequisite tasks for this task MUST already be checked before implementation begins.
 
-For each implementation task, the agent MUST:
+For the specified task, the agent MUST:
 
 1. Create or identify a failing test.
 2. Implement the minimum change required.
@@ -40,7 +42,7 @@ For each implementation task, the agent MUST:
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
-After completing a task and verifying all relevant tests pass, the corresponding checkbox in 02-implementation.md MUST be checked before proceeding to the next task.
+After completing the task and verifying all relevant tests pass, the corresponding checkbox in 02-implementation.md MUST be checked.
 
 ## Discoveries
 
@@ -119,9 +121,9 @@ E.g.,
 
 ## Completion
 
-Implementation is complete when:
+The task is complete when:
 
-- Every checkbox in 02-implementation.md is checked.
-- All tests introduced during implementation pass, and all relevant existing tests continue to pass.
+- The task's checkbox in 02-implementation.md is checked.
+- All tests introduced for this task pass, and all relevant existing tests continue to pass.
 - Any discoveries have been recorded in 03-findings.md.
-- ADRs have been created for all relevant decisions.
+- ADRs have been created for any relevant design decisions made during this task.
