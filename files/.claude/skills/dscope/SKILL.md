@@ -19,7 +19,6 @@ This stage SHALL:
 
 - Discover requirements.
 - Resolve or address open questions
-- Discover constraints.
 - Discover relevant technical and architectural context.
 - Produce the initial planning artifacts.
 
@@ -44,7 +43,6 @@ The assistant MUST work collaboratively with the user to understand:
 * The desired end state.
 * Functional requirements.
 * Non-functional requirements.
-* Constraints.
 * Existing codebase context.
 * Architectural considerations.
 * Known assumptions.
@@ -85,13 +83,6 @@ Provide any background information, which MAY include:
 
 * Existing codebase
 * Relevant information regarding the problem domain
-
-## Constraints
-
-Each constraint MUST:
-
-* Use RFC 2119 terminology.
-* Be labeled `C0`, `C1`, through `Cn`.
 
 ## Risks
 

@@ -61,7 +61,7 @@ Additionally, the agent MUST classify the finding as:
 
 The agent MUST ask the user if this code is being shipped to a client.
 
-IF the code is for a client, it (and any comments) MUST NOT reference internal planning documents or their identifiers — requirement IDs (`FR0`/`NFR5`), constraints (`C6`), risks (`K5`), task numbers (`T12`), or phrases like "see discovery". The client owns the code but has no knowledge of those documents (which often aren't even in source control).
+IF the code is for a client, it (and any comments) MUST NOT reference internal planning documents or their identifiers — requirement IDs (`FR0`/`NFR5`), risks (`K5`), task numbers (`T12`), or phrases like "see discovery". The client owns the code but has no knowledge of those documents (which often aren't even in source control).
 
 **Why:** Those references are meaningless and confusing to the client who receives the code. Traceability is for the developer and the user, not the deliverable.
 

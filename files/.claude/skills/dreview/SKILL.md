@@ -1,6 +1,6 @@
 ---
 name: dreview
-description: Review changes against the current plan for alignment, constraint violations, and creep. Accepts an optional commit reference. MUST NOT make code changes.
+description: Review changes against the current plan for alignment and creep. Accepts an optional commit reference. MUST NOT make code changes.
 ---
 
 # Diff Review
@@ -46,10 +46,6 @@ The assistant MUST report:
 - Any files changed that cannot be mapped to any known task (potential creep).
 - Any tasks in `02-implementation.md` that have no corresponding changes (may indicate incomplete work).
 
-### Constraint Compliance
-
-For each constraint (`C0`..`Cn`) in `01-scope.md`, the assistant MUST assess whether any change in the diff appears to violate it. If a constraint is clearly domain-specific and cannot be assessed from the diff alone (e.g., "no data leaves the EU"), note it as unchecked rather than assuming compliance.
-
 ### Finding Resolution
 
 If `03-findings.md` exists, the assistant MUST check whether any recorded finding is addressed by the diff. Report each finding as resolved, partially addressed, or unresolved.
@@ -61,7 +57,6 @@ The assistant MUST produce a review report in the conversation. The report MUST 
 - **Change-to-task mapping** — file → likely task(s) → requirement(s)
 - **Creep** — files with no plausible task mapping
 - **Gaps** — tasks with no corresponding changes
-- **Constraint violations** — any diff content that breaches a constraint
 - **Finding resolution** — status of each finding from `03-findings.md`
 
 The report MUST end with a one-line verdict: **ALIGNED**, **MOSTLY ALIGNED**, or **MISALIGNED**.
