@@ -15,7 +15,8 @@
       "find *": "allow",
       "find *-delete*": "deny",
       "find *-exec*": "deny",
-      "echo *": "allow"
+      "echo *": "allow",
+      "cat *": "allow"
     }
   }
 }
