@@ -1,15 +1,15 @@
 ---
 name: dcheckchange
-description: Review changes against the current plan for alignment and creep. Accepts an optional commit reference. MUST NOT make code changes.
+description: Validate the unstaged diff for a specific task against the plan. Requires a task number (e.g., T3). MUST NOT make code changes.
 ---
 
-# Diff Review
+# Task Diff Check
 
 Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
-The user MAY provide an optional commit reference (branch, tag, commit hash, or `HEAD~n`). If provided, the diff compares the working tree against that reference. If omitted, the diff captures unstaged changes in the working tree.
+The assistant MUST also derive a task number (e.g., `T0`, `T3`) from the user's request.
 
-If no argument was provided, the assistant MUST ask for the plan directory path before proceeding.
+If either the plan name or the task number is missing, the assistant MUST halt and ask the user to provide both before proceeding.
 
 ## Required Inputs
 
@@ -26,39 +26,27 @@ The assistant MUST treat all inputs as immutable.
 
 ## Procedure
 
-The assistant MUST run `git diff <ref>` if a commit reference was provided, or `git diff` (unstaged changes) otherwise. The diff scope covers the working tree against the specified base.
+The assistant MUST run `git diff` to capture all unstaged changes in the working tree.
 
-For each changed file, the assistant MUST:
+The assistant MUST locate the specified task in `02-implementation.md` and identify which requirement(s) it satisfies and which phase it belongs to.
 
-1. Identify which task(s) from `02-implementation.md` the change is most likely associated with (all tasks, checked or unchecked).
-2. Identify which requirement(s) each implicated task satisfies.
-3. If a change cannot plausibly be mapped to any task, flag it as potential creep.
+The assistant MUST then evaluate whether the unstaged diff is consistent with the task's stated goal and the requirement(s) it satisfies. The evaluation MUST address:
 
-The assistant MUST NOT demand certainty in change-to-task mappings. "Likely maps to T3 (FR1)" is sufficient.
+1. **Alignment** — do the changes look like they serve the task's described goal?
+2. **Containment** — do the changes stay within the scope of this task, or is there unrelated work mixed in (creep)?
+3. **Completeness** — does the diff plausibly cover what the task describes, or is significant work missing?
 
-## Review Checks
-
-### Change Alignment
-
-The assistant MUST report:
-
-- Each changed file and the tasks/requirements it likely satisfies.
-- Any files changed that cannot be mapped to any known task (potential creep).
-- Any tasks in `02-implementation.md` that have no corresponding changes (may indicate incomplete work).
-
-### Finding Resolution
-
-If `03-findings.md` exists, the assistant MUST check whether any recorded finding is addressed by the diff. Report each finding as resolved, partially addressed, or unresolved.
+The assistant MUST NOT demand certainty. "Likely aligned" / "Possible creep" is sufficient.
 
 ## Output
 
-The assistant MUST produce a review report in the conversation. The report MUST include:
+The assistant MUST produce a report in the conversation. The report MUST include:
 
-- **Change-to-task mapping** — file → likely task(s) → requirement(s)
-- **Creep** — files with no plausible task mapping
-- **Gaps** — tasks with no corresponding changes
-- **Finding resolution** — status of each finding from `03-findings.md`
+- **Task** — the task label, description, and the requirement(s) it satisfies.
+- **Alignment** — ALIGNED, PARTIALLY ALIGNED, or MISALIGNED, with a brief explanation.
+- **Creep** — any changed files that do not appear to relate to the task.
+- **Gaps** — any apparent work the task describes that is not visible in the diff.
 
-The report MUST end with a one-line verdict: **ALIGNED**, **MOSTLY ALIGNED**, or **MISALIGNED**.
+The report MUST end with a one-line verdict: **CLEAN**, **MIXED**, or **DIRTY**.
 
 The assistant MUST NOT persist the report to a file.
