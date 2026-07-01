@@ -42,9 +42,17 @@ The assistant MUST NOT demand certainty. "Likely aligned" / "Possible creep" is 
 
 The assistant MUST produce a report in the conversation. The report MUST include:
 
-- **Task** — the task label, description, and the requirement(s) it satisfies.
+- **Task** — the task label, description, and a requirements table:
+
+  | Requirement | Satisfied | Files |
+  |-------------|-----------|-------|
+  | FR0         | true      | src/a.ts, src/b.ts |
+  | NFR1        | false     | — |
+
+  The `Satisfied` column MUST be derived from the diff, not from checkboxes in `02-implementation.md`. If the diff contains code addressing a requirement, mark it `true` regardless of the checkbox state. If no diff content plausibly addresses the requirement, mark it `false`.
+
 - **Alignment** — ALIGNED, PARTIALLY ALIGNED, or MISALIGNED, with a brief explanation.
-- **Creep** — any changed files that do not appear to relate to the task.
+- **Creep** — any changed files in the diff that do not appear to relate to the task.
 - **Gaps** — any apparent work the task describes that is not visible in the diff.
 
 The report MUST end with a one-line verdict: **CLEAN**, **MIXED**, or **DIRTY**.
