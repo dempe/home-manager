@@ -42,7 +42,15 @@ For the specified task, the agent MUST:
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
-After completing the task and verifying all relevant tests pass, the corresponding checkbox in 02-implementation.md MUST be checked.
+After completing the task and verifying all relevant tests pass, the agent MUST invoke the `dcheckchange` skill with the same plan name and task number.
+
+If `dcheckchange` reports **FAIL**:
+- Address each concern raised (misalignment, creep, gaps, or unsatisfied requirements).
+- Re-run `dcheckchange` until it reports **PASS**.
+
+If `dcheckchange` reports **PASS**, the corresponding checkbox in `02-implementation.md` MUST be checked.
+
+The agent MUST NOT check the task's checkbox before `dcheckchange` passes.
 
 ## Discoveries
 
