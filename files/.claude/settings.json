@@ -1,4 +1,22 @@
 {
   "model": "opus",
-  "effortLevel": "medium"
+  "effortLevel": "medium",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(* test:*)",
+      "Bash(* lint:*)",
+      "Bash(* typecheck:*)",
+      "Bash(cd:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(echo:*)"
+    ],
+    "deny": [
+      "Bash(find:* -delete *)",
+      "Bash(find:* -exec *)"
+    ]
+  }
 }
