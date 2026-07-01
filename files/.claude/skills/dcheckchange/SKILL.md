@@ -1,5 +1,5 @@
 ---
-name: dreview
+name: dcheckchange
 description: Review changes against the current plan for alignment and creep. Accepts an optional commit reference. MUST NOT make code changes.
 ---
 

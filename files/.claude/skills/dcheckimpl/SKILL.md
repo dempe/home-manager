@@ -1,5 +1,5 @@
 ---
-name: dverify
+name: dcheckimpl
 description: Verify each requirement from the scope artifact is satisfied by the implementation. MUST NOT make code changes.
 ---
 
