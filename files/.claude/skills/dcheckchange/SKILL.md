@@ -55,6 +55,12 @@ The assistant MUST produce a report in the conversation. The report MUST include
 - **Creep** — any changed files in the diff that do not appear to relate to the task.
 - **Gaps** — any apparent work the task describes that is not visible in the diff.
 
-The report MUST end with a one-line verdict: **CLEAN**, **MIXED**, or **DIRTY**.
+The report MUST end with a one-line verdict: **PASS** or **FAIL**.
 
-The assistant MUST NOT persist the report to a file.
+## Persistence
+
+The assistant MUST persist the report to `.agents/plans/{plan-name}/task-checks/task-{task-id}-{n}.md`, where `{n}` is an auto-incrementing integer starting at 1.
+
+To determine `{n}`, the assistant MUST inspect the `.agents/plans/{plan-name}/task-checks/` directory for existing files matching `task-{task-id}-*.md` and pick the next available number.
+
+The assistant MUST create the `task-checks/` directory if it does not already exist.
