@@ -41,15 +41,23 @@ For the specified task, the agent MUST:
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
-After completing the task and verifying all relevant tests pass, the agent MUST invoke the `dcheckchange` skill with the same plan name and task number.
+After completing the task and verifying all relevant tests pass, the agent MUST run:
 
-If `dcheckchange` reports **FAIL**:
+```
+opencode --model deepseek/deepseek-v4-pro --prompt '/dcheckchange {plan-name} {task-id}'
+```
+
+The agent MUST substitute `{plan-name}` with the plan slug and `{task-id}` with the task number derived from the user's request.
+
+The agent MUST read the output of the command to determine the verdict.
+
+If the output reports **FAIL**:
 - Address each concern raised (misalignment, creep, gaps, or unsatisfied requirements).
-- Re-run `dcheckchange` until it reports **PASS**.
+- Re-run the command until it reports **PASS**.
 
-If `dcheckchange` reports **PASS**, the corresponding checkbox in `02-implementation.md` MUST be checked.
+If the output reports **PASS**, the corresponding checkbox in `02-implementation.md` MUST be checked.
 
-The agent MUST NOT check the task's checkbox before `dcheckchange` passes.
+The agent MUST NOT check the task's checkbox before the command reports PASS.
 
 ## Code and internal planning references
 
