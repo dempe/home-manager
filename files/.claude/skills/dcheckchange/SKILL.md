@@ -35,6 +35,7 @@ The assistant MUST then evaluate whether the unstaged diff is consistent with th
 1. **Alignment** — do the changes look like they serve the task's described goal?
 2. **Containment** — do the changes stay within the scope of this task, or is there unrelated work mixed in (creep)?
 3. **Completeness** — does the diff plausibly cover what the task describes, or is significant work missing?
+4. **Bugs** — do the changes introduce any apparent bugs, logic errors, or regressions?
 
 The assistant MUST NOT demand certainty. "Likely aligned" / "Possible creep" is sufficient.
 
@@ -54,8 +55,11 @@ The assistant MUST produce a report in the conversation. The report MUST include
 - **Alignment** — ALIGNED, PARTIALLY ALIGNED, or MISALIGNED, with a brief explanation.
 - **Creep** — any changed files in the diff that do not appear to relate to the task.
 - **Gaps** — any apparent work the task describes that is not visible in the diff.
+- **Bugs** — any apparent bugs, logic errors, or regressions found in the diff.
 
 The report MUST end with a one-line verdict: **PASS** or **FAIL**.
+
+If bugs, creep, or gaps are reported, the verdict MUST be **FAIL**.
 
 ## Persistence
 
