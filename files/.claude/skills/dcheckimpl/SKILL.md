@@ -18,7 +18,7 @@ The assistant MUST verify that the following files exist:
 
 If either artifact is missing, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
 
-The assistant MUST treat `01-scope.md`, `02-implementation.md`, and `03-findings.md` as immutable.
+The assistant MUST treat `01-scope.md` and `02-implementation.md` as immutable.
 
 The assistant MUST NOT make code changes, write new tests, or modify any implementation artifacts.
 
@@ -43,7 +43,6 @@ For each requirement (`FR0`..`FRn`, `NFR0`..`NFRn`) in `01-scope.md`, the assist
 3. If the requirement was specified as a unit test signature, verify the corresponding test exists and passes.
 4. Where feasible, run the project's test suite to confirm no regressions.
 5. If a requirement cannot be verified through code or tests alone, inspect the relevant implementation artefacts and document the evidence.
-6. Check `03-findings.md` (if it exists) for any unresolved findings that affect the requirement.
 
 The assistant MUST classify each requirement as:
 
@@ -87,9 +86,9 @@ Each requirement will detail its status of the verification.
   - Intended task(s): T7
   - Details: {specific evidence}
 
-## Findings
+## ADRs
 
-If `03-findings.md` exists, summarize any findings relevant to verification. Note any type-3 findings that must be addressed in a new planning cycle.
+Reference any ADRs (from `./docs/adr/`) relevant to verification. Note any ADRs with `status: proposed` that must be addressed in a new planning cycle.
 
 ## Test Suite
 

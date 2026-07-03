@@ -24,7 +24,6 @@ The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immuta
 
 ## Standard Output Files Independent of Implementation
 
-- Any discoveries not accounted for in the scope or implementation plan MUST be recorded in `.agents/plans/{plan-name}/03-findings.md` per the Discoveries section below.
 - If this stage requires ANY temporary scripts, these scripts MUST be written to `.agents/{plan-name}/artifacts/scripts/`.
 - If this stage requires ANY temporary data or measurements, these data MUST be written to `.agents/{plan-name}/artifacts/data/`.
 
@@ -52,30 +51,15 @@ If `dcheckchange` reports **PASS**, the corresponding checkbox in `02-implementa
 
 The agent MUST NOT check the task's checkbox before `dcheckchange` passes.
 
-## Discoveries
-
-During implementation, when a discovery is identified that is not accounted for in either `01-scope.md` or `02-implementation.md`, the agent MUST record the finding in `03-findings.md` along with the item that it contradicts (if it exists).
-
-Additionally, the agent MUST classify the finding as:
-
-1. Non-actionable
-   - Continue implementation after recording it.
-2. Actionable and required to complete an existing task
-   - Perform the work required.
-   - Continue implementation.
-3. Actionable and outside the approved scope
-   - Halt implementation.
-   - Request a new scope or implementation stage.
-
 ## Code and internal planning references
 
 The agent MUST ask the user if this code is being shipped to a client.
 
-IF the code is for a client, it (and any comments) MUST NOT reference internal planning documents or their identifiers — requirement IDs (`FR0`/`NFR5`), risks (`K5`), task numbers (`T12`), or phrases like "see discovery". The client owns the code but has no knowledge of those documents (which often aren't even in source control).
+IF the code is for a client, it (and any comments) MUST NOT reference internal planning documents or their identifiers — requirement IDs (`FR0`/`NFR5`), risks (`K5`), task numbers (`T12`). The client owns the code but has no knowledge of those documents (which often aren't even in source control).
 
 **Why:** Those references are meaningless and confusing to the client who receives the code. Traceability is for the developer and the user, not the deliverable.
 
-**How to apply:** Write comments that explain behavior on its own terms ("persist the mapping before redirecting so it survives a dyno restart" — not "persist the mapping (R2)"). Keep requirement traceability in the planning docs / findings files, never in source.
+**How to apply:** Write comments that explain behavior on its own terms ("persist the mapping before redirecting so it survives a dyno restart" — not "persist the mapping (R2)"). Keep requirement traceability in the planning docs, never in source.
 
 On the other hand, IF the code is NOT for a client, but is a personal project for the user, then the agent MUST use planning references (inlcuding the plan slug as there may be other plans). For example, `improve-page-loading-speed T1: obtain PSI API key`.
 
@@ -133,5 +117,4 @@ The task is complete when:
 
 - The task's checkbox in 02-implementation.md is checked.
 - All tests introduced for this task pass, and all relevant existing tests continue to pass.
-- Any discoveries have been recorded in 03-findings.md.
-- ADRs have been created for any relevant design decisions made during this task.
+- ADRs have been created for any discoveries or design decisions made during this task.

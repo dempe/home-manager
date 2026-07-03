@@ -20,8 +20,6 @@ The assistant MUST verify that the following files exist:
 
 If either artifact is missing, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
 
-The assistant MUST also read `.agents/plans/{plan-name}/03-findings.md` if it exists.
-
 The assistant MUST treat all inputs as immutable.
 
 ## Procedure
