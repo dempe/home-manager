@@ -1,6 +1,6 @@
 ---
 name: dexecute
-description: Execute a previously defined scoping and implementation plan for a project based on a user-provided slug
+description: Execute a task from a defined scoping and implementation plan for a project based on a user-provided slug
 ---
 
 # Implementation Stage
