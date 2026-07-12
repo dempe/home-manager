@@ -22,8 +22,8 @@ The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immuta
 
 ## Standard Output Files Independent of Implementation
 
-- If this stage requires ANY temporary scripts, these scripts MUST be written to `.agents/{plan-name}/artifacts/scripts/`.
-- If this stage requires ANY temporary data or measurements, these data MUST be written to `.agents/{plan-name}/artifacts/data/`.
+- If this stage requires ANY temporary scripts, these scripts MUST be written to `.agents/plans/{plan-name}/artifacts/scripts/`.
+- If this stage requires ANY temporary data or measurements, these data MUST be written to `.agents/plans/{plan-name}/artifacts/data/`.
 
 ## TDD-driven Implementation
 
