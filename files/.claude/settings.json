@@ -19,6 +19,6 @@
       "Bash(find* -exec*)"
     ]
   },
-  "model": "opus",
+  "model": "claude-fable-5[1m]",
   "effortLevel": "medium"
 }

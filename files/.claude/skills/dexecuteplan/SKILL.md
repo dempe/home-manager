@@ -57,7 +57,7 @@ These references are very useful to the user, but not at all useful to a client.
 
 ## Architecture Decision Records 
 
-Create the directory, `./docs/adr/` (relative to the project root), if it does not yet exist.
+Create the directory, `./.agents/docs/adrs/` (relative to the project root), if it does not yet exist.
 
 Each file here records one **non-obvious** design decision — the kind of choice whose rationale isn't apparent from the code alone and that a future maintainer would otherwise have to reverse-engineer (or worse, "fix" by reverting).
 

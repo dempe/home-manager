@@ -88,7 +88,7 @@ Each requirement will detail its status of the verification.
 
 ## ADRs
 
-Reference any ADRs (from `./docs/adr/`) relevant to verification. Note any ADRs with `status: proposed` that must be addressed in a new planning cycle.
+Reference any ADRs (from `./.agents/docs/adrs/`) relevant to verification.
 
 ## Test Suite
 
