@@ -309,7 +309,7 @@
                         ]
                     },
                     {
-                        "description": "(right_command) -> (numbers_and_symbols layer).",
+                        "description": "(right_command) -> (delete_or_backspace).",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -320,8 +320,7 @@
                                     "key_code": "right_command",
                                     "modifiers": { "optional": [ "any" ] }
                                 },
-                                "to": [ { "set_variable": { "name": "numbers_and_symbols", "value": 1 } } ],
-                                "to_after_key_up": [ { "set_variable": { "name": "numbers_and_symbols", "value": 0 } } ]
+                                "to": [ { "key_code": "delete_or_backspace" } ]
                             }
                         ]
                     },
