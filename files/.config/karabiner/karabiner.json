@@ -72,6 +72,22 @@
                         ]
                     },
                     {
+                        "description": "(left_command) -> (left_option) on Apple Magic Keyboard.",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    { "type": "device_if", "identifiers": [ { "vendor_id": 76, "product_id": 668 } ] }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": { "optional": [ "any" ] }
+                                },
+                                "to": [ { "key_code": "left_option" } ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "(right_shift) -> (backslash).",
                         "manipulators": [
                             {
