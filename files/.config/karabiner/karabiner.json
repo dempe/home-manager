@@ -273,6 +273,35 @@
                         ]
                     },
                     {
+                        "description": "(numbers_and_symbols + return_or_enter) -> (=), (shift + return_or_enter) -> (+) on Apple Magic Keyboard.",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    { "type": "variable_if", "name": "numbers_and_symbols", "value": 1 },
+                                    { "type": "device_if", "identifiers": [ { "vendor_id": 76, "product_id": 668 } ] }
+                                ],
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": { "mandatory": [ "shift" ], "optional": [ "any" ] }
+                                },
+                                "to": [ { "key_code": "equal_sign", "modifiers": [ "left_shift" ] } ]
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    { "type": "variable_if", "name": "numbers_and_symbols", "value": 1 },
+                                    { "type": "device_if", "identifiers": [ { "vendor_id": 76, "product_id": 668 } ] }
+                                ],
+                                "from": {
+                                    "key_code": "return_or_enter",
+                                    "modifiers": { "optional": [ "any" ] }
+                                },
+                                "to": [ { "key_code": "equal_sign" } ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "(return_or_enter) -> (numbers_and_symbols layer), (semicolon IF ALONE).",
                         "manipulators": [
                             {
