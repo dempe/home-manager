@@ -18,7 +18,7 @@
       "Bash(find* -delete*)",
       "Bash(find* -exec*)"
     ],
-    "blockReadsOutsideWorkingDirectories": true
+    "blockReadsOutsideWorkingDirectories": false
   },
   "model": "opus",
   "enabledPlugins": {
