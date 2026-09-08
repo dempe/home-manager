@@ -17,17 +17,18 @@
     "deny": [
       "Bash(find* -delete*)",
       "Bash(find* -exec*)"
-    ]
+    ],
+    "blockReadsOutsideWorkingDirectories": true
   },
   "model": "opus",
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true
   },
   "effortLevel": "medium",
-  "agentPushNotifEnabled": false,
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "high"
     }
-  }
+  },
+  "agentPushNotifEnabled": false
 }
