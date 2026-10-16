@@ -106,3 +106,24 @@ Implementation is complete when:
 - Every checkbox in 02-implementation.md is checked.
 - All tests introduced during implementation pass, and all relevant existing tests continue to pass.
 - ADRs have been created for any discoveries or design decisions made during implementation.
+
+## Reporting
+
+When a phase (or the requested scope of work) is finished, the assistant MUST report in this format:
+
+1. A one-line status: which phase finished, the commit(s) made (if any), the overall test result, and whether anything was deployed.
+
+2. One entry per task executed, in execution order, as a Markdown table with these columns:
+
+   | Task | Red | Change | Tests |
+   |---|---|---|---|
+   | **T4** short task name | how the new test failed before the change (e.g. "module not found", "404", "query had no lower bound") | what was changed, naming the files and the behavior | how many tests cover it and what they assert |
+
+   - **Task**: the task label in bold plus a short name.
+   - **Red**: the observed failure, not a restatement of the test. If no automated test was reasonable, write "no automated test" and name the smaller verification performed instead.
+   - **Change**: the files touched and the behavior change, in plain words.
+   - **Tests**: the number of tests and what they check. For a full-suite run, give the pass count (e.g. "full suite, 14/14").
+
+3. An overall summary of the work completed in the phase: the notable constraints that were honored (e.g. untouched areas, no internal plan IDs in client code), deviations from the plan and their reason, and any open issues or risks discovered.
+
+4. **What's next**: the next phase or task from `02-implementation.md` in one or two sentences, including any go-ahead or input the user must give first.
