@@ -30,5 +30,10 @@
       "effortLevel": "high"
     }
   },
-  "agentPushNotifEnabled": false
+  "voice": {
+    "enabled": false,
+    "mode": "hold"
+  },
+  "agentPushNotifEnabled": false,
+  "voiceEnabled": false
 }
