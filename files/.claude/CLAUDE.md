@@ -52,9 +52,9 @@ Every skill in `~/.config/home-manager/files/.claude/skills/` is named `d<someth
 
 **Why:** The prefix groups the user's own skills together and keeps them distinct from built-in commands and plugin skills, so they're easy to find when typing `/d`.
 
-**How to apply:** New skill → `d` + a short name, lowercase, hyphens if needed. Add it to `home.nix` under both `.claude/skills/` and `.codex/skills/`; a skill that bundles scripts alongside `SKILL.md` should link the whole directory with `mkOutOfStoreSymlink` rather than per-file into the read-only Nix store. The user runs the home-manager switch.
+**How to apply:** New skill → `d` + a short name, lowercase, hyphens if needed. Add it to both `modules/claude.nix` and `modules/codex.nix`; a skill that bundles scripts alongside `SKILL.md` should link the whole directory with `mkOutOfStoreSymlink` rather than per-file into the read-only Nix store. The user runs the home-manager switch.
 
-**Project-local skills** (in a repo's own `.claude/skills/`) add a repo prefix after the `d`: e.g. `ds` for the `system_design` repo, so `/dspractice`. They are not wired into `home.nix`. If a repo's prefix isn't already established by its existing skills, ask rather than inventing one.
+**Project-local skills** (in a repo's own `.claude/skills/`) add a repo prefix after the `d`: e.g. `ds` for the `system_design` repo, so `/dspractice`. They are not wired into the home-manager modules. If a repo's prefix isn't already established by its existing skills, ask rather than inventing one.
 
 ## Memory location — non-project-specific memories go in THIS file
 
