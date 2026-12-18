@@ -1,10 +1,6 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 {
-  home.packages = [
-    pkgs.claude-code
-  ];
-
   home.file = {
     ".claude/CLAUDE.md" = {
       source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/files/.claude/CLAUDE.md";
