@@ -21,8 +21,6 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   home.packages = [
-    pkgs.claude-code
-    pkgs.htop
     pkgs.wl-clipboard
   ];
 
