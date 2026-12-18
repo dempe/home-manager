@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   programs.neovim = {
@@ -33,14 +33,13 @@
       ]))
       blink-cmp
       lean-nvim # Lean 4: LSP + goal-state infoview + unicode abbreviations
-      minuet-ai-nvim
       nvim-treesitter-textobjects
       nvim-surround
       plenary-nvim # Required for telescope and lean.nvim
       telescope-nvim
 vim-unimpaired
     ];
-    extraConfig = ''
+    extraConfig = lib.mkMerge [ ''
       autocmd VimEnter * if argc() == 0 | Ex | endif
 
       cnoremap sudow w !sudo tee % >/dev/null
@@ -109,8 +108,7 @@ EOF
       " toolchain per-project via a flake devShell). Only activates on .lean files.
       lua require('lean').setup({ mappings = true, abbreviations = { enable = true }, infoview = { autoopen = true, width = 60 } })
       nnoremap <Leader>i :LeanInfoviewToggle<CR>
-      lua require('minuet').setup({ provider = 'openai_fim_compatible', provider_options = { openai_fim_compatible = { model = 'deepseek-v4-pro' } }, blink = { enable_auto_complete = false } })
-      lua require('blink.cmp').setup({ keymap = { preset = 'default', ['<CR>'] = { 'select_and_accept', 'fallback' }, ['<Tab>'] = { 'select_and_accept', 'snippet_forward', 'fallback' }, ['<A-y>'] = { function(cmp) cmp.show({ providers = { 'minuet' } }) end } }, sources = { default = { 'lsp', 'path', 'snippets', 'buffer', 'minuet' }, providers = { minuet = { name = 'minuet', module = 'minuet.blink', score_offset = 8, async = true } } } })
+      lua blink_config = { keymap = { preset = 'default', ['<CR>'] = { 'select_and_accept', 'fallback' }, ['<Tab>'] = { 'select_and_accept', 'snippet_forward', 'fallback' } }, sources = { default = { 'lsp', 'path', 'snippets', 'buffer' }, providers = {} } }
       autocmd FileType bash,blade,css,dockerfile,go,html,javascript,javascriptreact,json,lua,markdown,nix,php,python,ruby,rust,sh,toml,typescript,typescriptreact,vim,help,yaml lua vim.treesitter.start()
 
       " Window/buffer navigation (matches Emacs leader map)
@@ -130,6 +128,8 @@ EOF
       nnoremap <Leader>q :q<CR>
       nnoremap <silent> <C-l> :nohl<CR><C-l>
       nnoremap Q @a " Replay macro in reg a with "Q"
-    '';
+    '' (lib.mkAfter ''
+      lua require('blink.cmp').setup(blink_config)
+    '') ];
   };
 }

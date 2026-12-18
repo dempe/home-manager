@@ -17,6 +17,7 @@
     ../modules/htop.nix
     ../modules/karabiner.nix
     ../modules/neovim.nix
+    ../modules/neovim-ai.nix
     ../modules/nethack.nix
     ../modules/node.nix
     ../modules/opencode.nix
