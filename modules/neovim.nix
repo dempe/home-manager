@@ -52,7 +52,7 @@ vim-unimpaired
       set encoding=utf-8
       set fileencodings=ucs-bom,utf-8,cp936,big5,euc-jp,euc-kr,gb18030,latin1 " Set file encodings for file detection order.
       set noswapfile
-      set clipboard=unnamed  " Yank/paste to/from system clipboard.
+      set clipboard=unnamedplus  " Yank/paste to/from system clipboard.
       set undofile           " Persist undo history across sessions.
       set ruler           " Show the line and column number of the cursor position, separated by a comma.
       set relativenumber  " Show numbers relative to current line, easier for manipulating text.
