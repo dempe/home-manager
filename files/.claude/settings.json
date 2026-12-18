@@ -4,15 +4,17 @@
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
-      "Bash(* test:*)",
-      "Bash(* lint:*)",
-      "Bash(* typecheck:*)",
+      "Bash(* test)",
+      "Bash(* test *)",
+      "Bash(* lint)",
+      "Bash(* lint *)",
+      "Bash(* typecheck)",
+      "Bash(* typecheck *)",
       "Bash(cd:*)",
       "Bash(ls:*)",
       "Bash(find:*)",
       "Bash(echo:*)",
-      "Bash(cat:*)",
-      "Bash(opencode:*)"
+      "Bash(cat:*)"
     ],
     "deny": [
       "Bash(find* -delete*)",
