@@ -21,12 +21,14 @@
         };
     in
     {
-      homeConfigurations."cld" = mkHome {
+      homeConfigurations."cld@dagobah.local" = mkHome {
         system = "aarch64-darwin";
         module = ./hosts/mac.nix;
       };
 
-      homeConfigurations."cld@wsl" = mkHome {
+      # Fallback for hosts without their own entry: home-manager tries
+      # "$USER@$(hostname)" first, then "$USER".
+      homeConfigurations."cld" = mkHome {
         system = "x86_64-linux";
         module = ./hosts/wsl.nix;
       };
