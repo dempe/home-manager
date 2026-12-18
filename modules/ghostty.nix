@@ -3,7 +3,7 @@
 {
   home.file = {
     ".config/ghostty/config".text = ''
-      font-size = 16
+      font-size = 18
       font-family = JetBrains Mono
       font-thicken
 
