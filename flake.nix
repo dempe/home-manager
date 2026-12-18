@@ -25,5 +25,10 @@
         system = "aarch64-darwin";
         module = ./hosts/mac.nix;
       };
+
+      homeConfigurations."cld@wsl" = mkHome {
+        system = "x86_64-linux";
+        module = ./hosts/wsl.nix;
+      };
     };
 }
