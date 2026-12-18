@@ -16,6 +16,7 @@
 
   home.homeDirectory = "/home/cld";
   targets.genericLinux.enable = true;
+  targets.genericLinux.gpu.enable = false;
 
   nix.package = pkgs.nix;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
