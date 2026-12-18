@@ -44,7 +44,7 @@ If no automated test can reasonably be created, document the reason and perform 
 After completing the task and verifying all relevant tests pass, the agent MUST run:
 
 ```
-opencode --model deepseek/deepseek-v4-pro --prompt '/dcheckchange {plan-name} {task-id}'
+claude -p '/dcheckchange {plan-name} {task-id}' --allowedTools 'Edit(.agents/plans/**)'
 ```
 
 The agent MUST substitute `{plan-name}` with the plan slug and `{task-id}` with the task number derived from the user's request.
