@@ -169,3 +169,7 @@ When a client supplies designs (Figma, mockups, screenshots), every variant, siz
 **Why:** A design showed five layouts, but the scope silently retained only one and treated the others as optional. Every design variant must be accounted for explicitly before implementation.
 
 **How to apply:** During scoping, inventory every distinct thing the designs show and map each to a requirement. An assumption may record a *detail* the design leaves open (e.g. mobile behavior not drawn), never the *exclusion* of something the design does draw. Anything you're tempted to exclude goes to AskUserQuestion. When summarizing a scope, list explicitly what in the designs is *not* covered, so the user can catch it before planning.
+
+## No code comments
+
+Do not write code comments, including explanatory, inline, block, documentation comments, or TODO comments. Express intent through clear names, types, structure, and tests. Put non-obvious rationale in a commit message, documentation, or a decision record when it merits preservation; otherwise omit it. Do not add comments merely to narrate code. Do not remove existing comments indiscriminately as unrelated cleanup. If a required tool directive or externally mandated notice conflicts with this rule, report the conflict rather than silently breaking behavior or obligations.
