@@ -11,6 +11,7 @@
     ../modules/htop.nix
     ../modules/neovim.nix
     ../modules/tmux.nix
+    ../modules/windows-terminal.nix
     ../modules/zsh.nix
   ];
 
