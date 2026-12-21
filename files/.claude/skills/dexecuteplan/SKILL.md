@@ -41,6 +41,20 @@ If no automated test can reasonably be created, document the reason and perform 
 
 After completing a task and verifying all relevant tests pass, the corresponding checkbox in `02-implementation.md` MUST be checked before proceeding to the next task.
 
+## Commits
+
+Each task MUST be committed on its own, once its tests pass and its checkbox is checked, before the next task begins. The commit MUST include the task's changes and the checkbox update in `02-implementation.md`, and nothing else.
+
+Every commit made by this skill MUST have a body, overriding the global rule that commit bodies are rare. The body MUST be exactly one line naming the plan, the task, and the requirement(s) it satisfies, as listed for that task in `02-implementation.md`:
+
+```
+{plan-name}: Tn solves FRm
+```
+
+When a task satisfies several requirements, list them all, e.g. `{plan-name}: T4 solves FR2, NFR1`.
+
+The subject line follows the global commit rules.
+
 ## Completion
 
 Implementation is complete when:
