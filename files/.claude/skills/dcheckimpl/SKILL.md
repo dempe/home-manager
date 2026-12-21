@@ -86,10 +86,6 @@ Each requirement will detail its status of the verification.
   - Intended task(s): T7
   - Details: {specific evidence}
 
-## ADRs
-
-Reference any ADRs (from `./.agents/docs/adrs/`) relevant to verification.
-
 ## Test Suite
 
 Summary of test execution results:

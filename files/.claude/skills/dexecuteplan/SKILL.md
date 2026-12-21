@@ -41,57 +41,12 @@ If no automated test can reasonably be created, document the reason and perform 
 
 After completing a task and verifying all relevant tests pass, the corresponding checkbox in `02-implementation.md` MUST be checked before proceeding to the next task.
 
-## Architecture Decision Records 
-
-Create the directory, `./.agents/docs/adrs/` (relative to the project root), if it does not yet exist.
-
-Each file here records one **non-obvious** design decision — the kind of choice whose rationale isn't apparent from the code alone and that a future maintainer would otherwise have to reverse-engineer (or worse, "fix" by reverting).
-
-Records are immutable once accepted: to change a decision, add a new ADR that supersedes the old one (note it in both).
-
-### ADR File Format:
-
-```
----
-title: {title}
-status: {proposed, accepted, rejected, deprecated, superseded}
-superseded_by: {NNNN}
----
-
-# Context
-
-What motivates this decision?
-
-# Decision
-
-What are we proposing and/or implementing?
-
-# Consequences
-
-What becomes easier or more difficult to do because of this change?
-```
-
-### ADR Filename Convention
-
-Each ADR filename MUST
-
-- Start with 4 digits that indicate its number.
-- Use all lowercase letters.
-- Be joined by hyphens.
-- Use the `.md` file extension.
-
-E.g.,
-
-- `0001-successurl-as-proof-of-payment.md`
-- `0002-draft-order-creation.md`
-
 ## Completion
 
 Implementation is complete when:
 
 - Every checkbox in 02-implementation.md is checked.
 - All tests introduced during implementation pass, and all relevant existing tests continue to pass.
-- ADRs have been created for any discoveries or design decisions made during implementation.
 
 ## Reporting
 
