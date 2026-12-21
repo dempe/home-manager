@@ -45,7 +45,7 @@ After completing a task and verifying all relevant tests pass, the corresponding
 
 Each task MUST be committed on its own, once its tests pass and its checkbox is checked, before the next task begins. The commit MUST include the task's changes and the checkbox update in `02-implementation.md`, and nothing else.
 
-Every commit made by this skill MUST have a body, overriding the global rule that commit bodies are rare. The body MUST be exactly one line naming the plan, the task, and the requirement(s) it satisfies, as listed for that task in `02-implementation.md`:
+Every commit made by this skill MUST have a body. The body MUST be exactly one line naming the plan, the task, and the requirement(s) it satisfies, as listed for that task in `02-implementation.md`:
 
 ```
 {plan-name}: Tn solves FRm
@@ -53,7 +53,9 @@ Every commit made by this skill MUST have a body, overriding the global rule tha
 
 When a task satisfies several requirements, list them all, e.g. `{plan-name}: T4 solves FR2, NFR1`.
 
-The subject line follows the global commit rules.
+The subject line MUST start with a capitalized imperative verb describing the change and MUST be under 60 characters, e.g. `Reject orders older than 14 days`. One blank line MUST separate the subject from the body.
+
+The commit message MUST NOT contain anything beyond the subject and that one body line: no further paragraphs, trailers, or attribution such as `Co-Authored-By`.
 
 ## Completion
 
