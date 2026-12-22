@@ -13,10 +13,10 @@ If no argument was provided, the assistant MUST ask for the plan slug and STOP.
 
 The assistant MUST verify `.agents/plans/{plan-name}/` exists. If not, the assistant MUST abort and report the directory does not exist.
 
-The plan MUST have passed verification of its last phase before it is archived. That report, `04-verification-{last phase}.md` (e.g. `04-verification-C.md` for a plan whose last phase is C), covers every requirement. The assistant MUST abort, leaving the directory in place, and report the reason if any of the following holds:
+The plan MUST have passed verification of its last phase before it is archived. That report, `04-verification-phase-{last phase}.md` (e.g. `04-verification-phase-C.md` for a plan whose last phase is C), covers every requirement. The assistant MUST abort, leaving the directory in place, and report the reason if any of the following holds:
 
 - `02-implementation.md` has any unchecked task.
-- `04-verification-{last phase}.md` does not exist in the plan directory.
+- `04-verification-phase-{last phase}.md` does not exist in the plan directory.
 - Its frontmatter `date` is earlier than the `date` of `02-implementation.md`, so the verification predates the current plan.
 - Its overall result is FAIL.
 - It lists any requirement as Pending.

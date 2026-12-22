@@ -60,7 +60,7 @@ If a `Required change` cannot be applied without changing a checked task or `01-
 
 ## Fix-up Mode
 
-The plan directory holds one verification report per phase, `04-verification-{phase}.md` (e.g. `04-verification-A.md`). The newest report is the one with the latest frontmatter `date`; its `phase` is called phase X below.
+The plan directory holds one verification report per phase, `04-verification-phase-{phase}.md` (e.g. `04-verification-phase-A.md`). The newest report is the one with the latest frontmatter `date`; its `phase` is called phase X below.
 
 Fix-up Mode applies when the newest report has an overall result of FAIL and its `date` is later than the `date` of `02-implementation.md`.
 

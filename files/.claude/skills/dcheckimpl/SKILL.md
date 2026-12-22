@@ -32,11 +32,11 @@ This stage SHALL verify every requirement in `01-scope.md` whose tasks are all c
 
 Because the check covers every completed requirement, not only those touched by the phase, the report for the last phase is the verification of the whole plan.
 
-This stage MUST end after persisting `04-verification-{phase}.md`.
+This stage MUST end after persisting `04-verification-phase-{phase}.md`.
 
 ## Output File
 
-This stage MUST write: `.agents/plans/{plan-name}/04-verification-{phase}.md`, where `{phase}` is the letter of the phase under verification (e.g. `04-verification-A.md`).
+This stage MUST write: `.agents/plans/{plan-name}/04-verification-phase-{phase}.md`, where `{phase}` is the letter of the phase under verification (e.g. `04-verification-phase-A.md`).
 
 If the file already exists, the assistant MUST overwrite it without asking.
 
@@ -139,7 +139,7 @@ Summary of test execution results:
 
 ## Completion
 
-After writing `04-verification-{phase}.md`, the assistant MUST:
+After writing `04-verification-phase-{phase}.md`, the assistant MUST:
 
 * Confirm the file path.
 * State the overall result and the counts.
