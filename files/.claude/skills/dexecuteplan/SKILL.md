@@ -29,6 +29,8 @@ The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immuta
 
 The agent MUST respect the ordering constraints defined in the Dependencies section of `02-implementation.md`. Phases MUST be completed sequentially, and tasks within each phase MUST be executed in dependency order.
 
+Tasks already checked in `02-implementation.md` are complete and MUST NOT be executed again. Execution MUST start at the first unchecked task in dependency order. If every task is already checked, the agent MUST report that there is nothing to execute and STOP.
+
 For each implementation task, the agent MUST:
 
 1. Create or identify a failing test.
