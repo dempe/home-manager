@@ -44,6 +44,8 @@ If the file already exists and Fix-up Mode does not apply, the assistant MUST as
 
 Fix-up Mode applies when `02-implementation.md` and `04-verification.md` both exist in the plan directory and `04-verification.md` lists at least one requirement as FAIL.
 
+If those conditions hold but `02-implementation.md` still has unchecked tasks, the FAILs have already been planned for. The assistant MUST NOT append tasks or offer to overwrite the plan. It MUST tell the user to run `/dexecuteplan` and then `/dcheckimpl`, and STOP.
+
 In Fix-up Mode, the assistant:
 
 * MUST NOT ask whether to overwrite `02-implementation.md`.
