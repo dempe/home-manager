@@ -1,6 +1,6 @@
 ---
 name: dcheckplan
-description: Validate an implementation plan against its scope for requirement coverage and dependency correctness. MUST NOT modify any artifacts.
+description: Validate an implementation plan against its scope for requirement coverage and dependency correctness, and record the changes the plan needs. MUST NOT modify the scope or the plan.
 ---
 
 # Plan Validation
@@ -20,6 +20,18 @@ If either artifact is missing, the assistant MUST abort and instruct the user to
 
 The assistant MUST treat all inputs as immutable.
 
+## Purpose
+
+This stage SHALL check the plan against the scope and, for every problem found, state the change the plan needs.
+
+This stage MUST end after persisting `03-plan-check.md`.
+
+## Output File
+
+This stage MUST write: `.agents/plans/{plan-name}/03-plan-check.md`
+
+If the file already exists, the assistant MUST overwrite it without asking. It describes the plan as it is now and has no value once the plan changes.
+
 ## Validation Checks
 
 ### Requirement Coverage
@@ -38,12 +50,43 @@ The assistant MUST verify the Dependencies section of `02-implementation.md` for
 
 3. **All referenced tasks exist.** Every task label referenced in the dependency graph MUST exist in the Tasks section.
 
-## Output
+## File Format
 
-The assistant MUST produce a concise validation report in the conversation. The report MUST:
+The plan check artefact MUST conform to the following format:
 
-- State PASS or FAIL for each check.
-- For FAIL, list the specific requirements, tasks, or dependency edges that are problematic.
-- If all checks pass, state the plan is valid and ready for execution.
+```
+---
+stage: check-plan
+name: {plan-name}
+date: YYYY-MM-DD HH:mm:ss
+---
 
-The assistant MUST NOT persist the report to a file. The report is transient diagnostic output.
+## Summary
+
+PASS or FAIL overall, with a count of failures (e.g., "FAIL: 1 coverage gap, 1 dependency issue").
+
+## Requirement Coverage
+
+PASS or FAIL.
+
+- [ ] **FR3** (FAIL): {why it is not covered}
+  - Required change: {what the plan must add or change}
+
+## Dependency Correctness
+
+PASS or FAIL for each of: no cycles, phase ordering, all referenced tasks exist.
+
+- [ ] **T5 → T2** (FAIL: phase ordering): {the problem}
+  - Required change: {what the plan must change}
+```
+
+Every FAIL entry MUST include a `Required change` concrete enough that the planning stage can apply it without further analysis.
+
+## Completion
+
+After writing `03-plan-check.md`, the assistant MUST:
+
+* Confirm the file path.
+* State PASS or FAIL for each check.
+* If anything failed, tell the user to run `/dplan` to revise the plan. If everything passed, state the plan is ready for `/dexecuteplan`.
+* STOP.

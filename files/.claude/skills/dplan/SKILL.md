@@ -1,6 +1,6 @@
 ---
 name: dplan
-description: Produce a detailed implementation plan from an existing discovery artifact, or extend an existing plan with tasks for requirements that failed verification. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
+description: Produce a detailed implementation plan from an existing discovery artifact, revise it to fix problems found by plan validation, or extend it with tasks for requirements that failed verification. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
 ---
 
 # Planning Stage
@@ -38,7 +38,25 @@ This stage MUST end after persisting `02-implementation.md`.
 
 This stage MUST write: `.agents/plans/{plan-name}/02-implementation.md`.
 
-If the file already exists and Fix-up Mode does not apply, the assistant MUST ask whether it should be overwritten.
+If the file already exists, the assistant MUST check the modes below in order: Revision Mode, then Fix-up Mode. If neither applies, the assistant MUST ask whether `02-implementation.md` should be overwritten.
+
+In either mode, the assistant MUST update the `date` in the frontmatter of `02-implementation.md` to the current time.
+
+## Revision Mode
+
+Revision Mode applies when `03-plan-check.md` exists, reports at least one FAIL, and its frontmatter `date` is later than the `date` of `02-implementation.md`.
+
+If `03-plan-check.md` reports a FAIL but its `date` is earlier than that of `02-implementation.md`, the check is out of date. The assistant MUST NOT change the plan. It MUST tell the user to run `/dcheckplan` again, and STOP.
+
+In Revision Mode, the assistant:
+
+* MUST NOT ask whether to overwrite `02-implementation.md`.
+* MUST treat `03-plan-check.md` as immutable, like `01-scope.md`.
+* MUST apply every `Required change` in `03-plan-check.md` to `02-implementation.md`, editing it in place.
+* MUST NOT change tasks that are already checked, since they have been executed. Unchecked tasks, phases with no checked tasks, and dependency entries between unchecked tasks MAY be added, changed, or removed.
+* MUST keep the plan describing the work as it now stands, with no notes about what was revised or why.
+
+If a `Required change` cannot be applied without changing a checked task or `01-scope.md`, the assistant MUST NOT apply it. It MUST tell the user which change is blocked and why, and STOP.
 
 ## Fix-up Mode
 
@@ -141,5 +159,7 @@ After writing `02-implementation.md`, the assistant MUST:
 * STOP.
 
 In Fix-up Mode, the assistant MUST instead confirm the file path, list the appended phase and its tasks, and STOP.
+
+In Revision Mode, the assistant MUST instead confirm the file path, list each change made to the plan, tell the user to run `/dcheckplan` again, and STOP.
 
 The assistant MUST NOT proceed into verification planning or execution of the proposed plan.
