@@ -38,16 +38,20 @@ If the file already exists, the assistant MUST ask whether it should be overwrit
 
 For each requirement (`FR0`..`FRn`, `NFR0`..`NFRn`) in `01-scope.md`, the assistant MUST:
 
-1. Identify every task in `02-implementation.md` that satisfies the requirement.
-2. Verify each such task's checkbox is checked.
-3. If the requirement was specified as a unit test signature, verify the corresponding test exists and passes.
-4. Where feasible, run the project's test suite to confirm no regressions.
-5. If a requirement cannot be verified through code or tests alone, inspect the relevant implementation artefacts and document the evidence.
+1. Identify every task in `02-implementation.md` that references the requirement. If any of them is unchecked, the requirement is FAIL.
+2. Gather evidence, observed during this run, that the implementation satisfies the requirement. Each piece of evidence MUST be one of:
+   - **Test:** the name and location of a test that exercises the requirement, which the assistant ran and saw pass.
+   - **Code:** a `file:line` reference to the code that implements the requirement, with a short statement of what it does.
+   - **Command:** a command the assistant ran and the relevant part of its output, for requirements best shown by running something (e.g. a measurement or a CLI invocation).
+
+A checked task, a commit message, a plan entry, or a report from another stage is never evidence.
+
+The assistant MUST run the project's full test suite and record the results. If the project has no test suite, the assistant MUST state that in the Test Suite section.
 
 The assistant MUST classify each requirement as:
 
-- **PASS** — the requirement is demonstrably satisfied.
-- **FAIL** — the requirement is not met.
+- **PASS** — every referencing task is checked and at least one piece of evidence directly demonstrates the requirement.
+- **FAIL** — otherwise, including when no evidence could be found.
 
 For each FAIL, the assistant MUST describe:
 - What is missing or incorrect.
@@ -74,17 +78,20 @@ Each requirement will detail its status of the verification.
 
 ### Functional
 
-- [x] **FR0** (PASS): {description of requirement and what verified it}
+- [x] **FR0** (PASS): {description of requirement}
+  - Evidence (Test): `{test name}` in `{file}` — passed
+  - Evidence (Code): `{file}:{line}` — {what the code does}
 - [ ] **FR1** (FAIL): {description of requirement} — {description of what is missing}
   - Intended task(s): T4
-  - Details: {specific evidence}
+  - Evidence: {what was examined and what it showed}
 
 ### Non-Functional
 
-- [x] **NFR0** (PASS): {description of requirement and what verified it}
+- [x] **NFR0** (PASS): {description of requirement}
+  - Evidence (Command): `{command}` — {relevant output}
 - [ ] **NFR1** (FAIL): {description of requirement} — {description of what is missing}
   - Intended task(s): T7
-  - Details: {specific evidence}
+  - Evidence: {what was examined and what it showed}
 
 ## Test Suite
 
