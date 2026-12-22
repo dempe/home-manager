@@ -53,7 +53,6 @@
       ".idea/"                         # JetBrains IDE config
       "__pycache__/"                   # Python bytecode cache
       "result"                         # Nix build output symlink
-      ".agents"                        # Custom dir I use for agent MD files
       ".projects"                      # Custom dir I use for projects/plans
     ];
   };
