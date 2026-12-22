@@ -100,6 +100,12 @@ PASS or FAIL for each of: no cycles, phase ordering, all referenced tasks exist.
 
 Every FAIL entry MUST include a `Required change` concrete enough that the planning stage can apply it without further analysis.
 
+## Commit
+
+After writing `03-plan-check.md`, the assistant MUST commit it in a commit of its own that contains nothing else. Other changes in the working tree MUST NOT be staged.
+
+The subject line MUST start with a capitalized imperative verb and MUST be under 60 characters, e.g. `Check {plan-name} plan`. The commit MUST NOT have a body, trailers, or attribution such as `Co-Authored-By`.
+
 ## Completion
 
 After writing `03-plan-check.md`, the assistant MUST:

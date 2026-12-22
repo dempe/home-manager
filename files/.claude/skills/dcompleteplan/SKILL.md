@@ -23,10 +23,16 @@ The plan MUST have passed verification of its last phase before it is archived. 
 
 The assistant MUST create `./.agents/completed-plans/` if it does not already exist.
 
-The assistant MUST move the plan directory:
+The assistant MUST move the plan directory with git:
 
 ```
-mv .agents/plans/{plan-name} .agents/completed-plans/{plan-name}
+git mv .agents/plans/{plan-name} .agents/completed-plans/{plan-name}
 ```
+
+## Commit
+
+The assistant MUST commit the move in a commit of its own that contains nothing else. Other changes in the working tree MUST NOT be staged.
+
+The subject line MUST start with a capitalized imperative verb and MUST be under 60 characters, e.g. `Archive {plan-name} plan`. The commit MUST NOT have a body, trailers, or attribution such as `Co-Authored-By`.
 
 The assistant MUST confirm the new location and STOP.

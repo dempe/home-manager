@@ -98,6 +98,12 @@ Each assumption MUST:
 * Be labeled `A0`, `A1` through `An`.
 ```
 
+## Commit
+
+After writing `01-scope.md`, the assistant MUST commit it in a commit of its own that contains nothing else. Other changes in the working tree MUST NOT be staged.
+
+The subject line MUST start with a capitalized imperative verb and MUST be under 60 characters, e.g. `Scope {plan-name}`. The commit MUST NOT have a body, trailers, or attribution such as `Co-Authored-By`.
+
 ## Completion
 
 After writing `01-scope.md`, the assistant MUST:

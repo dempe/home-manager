@@ -152,6 +152,12 @@ Installing software dependencies (packages, libraries, toolchains) MUST be captu
 
 ```
 
+## Commit
+
+After writing `02-implementation.md`, the assistant MUST commit it in a commit of its own that contains nothing else. Other changes in the working tree MUST NOT be staged.
+
+The subject line MUST start with a capitalized imperative verb and MUST be under 60 characters, e.g. `Plan {plan-name}`, `Revise {plan-name} plan`, or `Add fix-up tasks to {plan-name} phase B`. The commit MUST NOT have a body, trailers, or attribution such as `Co-Authored-By`.
+
 ## Completion
 
 After writing `02-implementation.md`, the assistant MUST:
