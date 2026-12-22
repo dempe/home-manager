@@ -1,13 +1,19 @@
 ---
 name: dcheckimpl
 description: Verify the most recently completed phase of a plan, checking every requirement completed so far and reviewing the phase's changes. MUST NOT make code changes.
+context: fork
+agent: general-purpose
+model: haiku
+background: false
 ---
 
 # Phase Verification Stage
 
-Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
+The plan slug, `{plan-name}`, is: `$ARGUMENTS`. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
-If no slug can be derived, the assistant MUST abort and report that the plan directory is unknown.
+If the slug is empty, the assistant MUST abort and report that the plan directory is unknown.
+
+This stage runs in a fresh context with no knowledge of any earlier conversation. Everything it needs MUST come from the plan directory and the repository.
 
 ## Required Inputs
 

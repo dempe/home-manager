@@ -1,13 +1,19 @@
 ---
 name: dcheckplan
 description: Validate an implementation plan against its scope for requirement coverage, task traceability and dependency correctness, and record the changes the plan needs. MUST NOT modify the scope or the plan.
+context: fork
+agent: general-purpose
+model: haiku
+background: false
 ---
 
 # Plan Validation
 
-Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
+The plan slug, `{plan-name}`, is: `$ARGUMENTS`. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
-If no slug can be derived, the assistant MUST abort and report that the plan directory is unknown.
+If the slug is empty, the assistant MUST abort and report that the plan directory is unknown.
+
+This stage runs in a fresh context with no knowledge of any earlier conversation. Everything it needs MUST come from the plan directory and the repository.
 
 ## Required Inputs
 
