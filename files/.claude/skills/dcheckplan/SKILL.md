@@ -1,6 +1,6 @@
 ---
 name: dcheckplan
-description: Validate an implementation plan against its scope for requirement coverage and dependency correctness, and record the changes the plan needs. MUST NOT modify the scope or the plan.
+description: Validate an implementation plan against its scope for requirement coverage, task traceability and dependency correctness, and record the changes the plan needs. MUST NOT modify the scope or the plan.
 ---
 
 # Plan Validation
@@ -40,6 +40,15 @@ For every requirement (`FR0`..`FRn`, `NFR0`..`NFRn`) in `01-scope.md`, the assis
 
 A requirement with no satisfying task is a coverage gap.
 
+### Task Traceability
+
+For every task (`T0`..`Tn`) in `02-implementation.md`, the assistant MUST verify that:
+
+1. The task references at least one requirement.
+2. Every requirement the task references exists in `01-scope.md`.
+
+A task that fails either condition is a traceability error.
+
 ### Dependency Correctness
 
 The assistant MUST verify the Dependencies section of `02-implementation.md` for the following:
@@ -63,7 +72,7 @@ date: YYYY-MM-DD HH:mm:ss
 
 ## Summary
 
-PASS or FAIL overall, with a count of failures (e.g., "FAIL: 1 coverage gap, 1 dependency issue").
+PASS or FAIL overall, with a count of failures (e.g., "FAIL: 1 coverage gap, 1 traceability error, 1 dependency issue").
 
 ## Requirement Coverage
 
@@ -71,6 +80,15 @@ PASS or FAIL.
 
 - [ ] **FR3** (FAIL): {why it is not covered}
   - Required change: {what the plan must add or change}
+
+## Task Traceability
+
+PASS or FAIL.
+
+- [ ] **T6** (FAIL: no requirement): {the problem}
+  - Required change: {what the plan must change}
+- [ ] **T9** (FAIL: references FR12, which does not exist): {the problem}
+  - Required change: {what the plan must change}
 
 ## Dependency Correctness
 
