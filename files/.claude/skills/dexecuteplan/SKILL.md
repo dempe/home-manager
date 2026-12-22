@@ -15,10 +15,13 @@ The assistant MUST verify that the following files exist:
 
 - `.agents/plans/{plan-name}/01-scope.md`
 - `.agents/plans/{plan-name}/02-implementation.md`
+- `.agents/plans/{plan-name}/03-plan-check.md`
 
 If either the scope or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
 
-The assistant MUST treat both `01-scope.md` and `02-implementation.md` as immutable (EXCEPT for checkboxes in `02-implementation.md`).
+The plan MUST have passed validation before any task is executed. The assistant MUST abort and tell the user to run `/dcheckplan` if `03-plan-check.md` is missing, or if its frontmatter `date` is earlier than the `date` of `02-implementation.md`. If `03-plan-check.md` reports any FAIL, the assistant MUST abort and tell the user to run `/dplan` to revise the plan.
+
+The assistant MUST treat `01-scope.md`, `02-implementation.md` and `03-plan-check.md` as immutable (EXCEPT for checkboxes in `02-implementation.md`). Checking a box MUST NOT change the frontmatter `date` of `02-implementation.md`.
 
 ## Standard Output Files Independent of Implementation
 
