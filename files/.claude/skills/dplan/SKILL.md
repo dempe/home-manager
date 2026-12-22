@@ -13,7 +13,7 @@ If no argument was provided, the assistant MUST ask for the plan directory path 
 
 The assistant MUST verify that the following file exists: `.agents/plans/{plan-name}/01-scope.md`.
 
-If the discovery artifact does not exist, the assistant MUST abort and instruct the user to complete the scoping stage first.
+If the discovery artifact does not exist, the assistant MUST abort and report that it is missing.
 
 ## Immutable Inputs
 
@@ -21,7 +21,7 @@ The assistant MUST treat `01-scope.md` as immutable.
 
 The assistant MUST NOT modify scope in any way.
 
-If defects in the scope are identified, the assistant MUST ask the user to revisit the scoping stage separately.
+If defects in the scope are identified, the assistant MUST report them and STOP.
 
 ## Purpose
 
@@ -46,7 +46,7 @@ In either mode, the assistant MUST update the `date` in the frontmatter of `02-i
 
 Revision Mode applies when `03-plan-check.md` exists, reports at least one FAIL, and its frontmatter `date` is later than the `date` of `02-implementation.md`.
 
-If `03-plan-check.md` reports a FAIL but its `date` is earlier than that of `02-implementation.md`, the check is out of date. The assistant MUST NOT change the plan. It MUST tell the user to run `/dcheckplan` again, and STOP.
+If `03-plan-check.md` reports a FAIL but its `date` is earlier than that of `02-implementation.md`, the check is out of date. The assistant MUST NOT change the plan. It MUST report that the check is out of date, and STOP.
 
 In Revision Mode, the assistant:
 
@@ -64,7 +64,7 @@ The plan directory holds one verification report per phase, `04-verification-{ph
 
 Fix-up Mode applies when the newest report has an overall result of FAIL and its `date` is later than the `date` of `02-implementation.md`.
 
-If those conditions hold but phase X still has unchecked tasks, the failures have already been planned for. The assistant MUST NOT append tasks or offer to overwrite the plan. It MUST tell the user to run `/dexecuteplan` and then `/dcheckimpl`, and STOP.
+If those conditions hold but phase X still has unchecked tasks, the failures have already been planned for. The assistant MUST NOT append tasks or offer to overwrite the plan. It MUST report that phase X has unchecked tasks, and STOP.
 
 In Fix-up Mode, the assistant:
 
@@ -76,7 +76,7 @@ In Fix-up Mode, the assistant:
 * MUST append dependency entries for the new tasks, which MAY depend on existing tasks in phase X or earlier phases.
 * MUST uncheck phase X's own checkbox in the Phases list, since the phase has work again.
 
-If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead tell the user to revisit the scope with `/dscope`, and STOP.
+If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead report the defective requirement and why it is defective, and STOP.
 
 ## Planning Requirements
 
@@ -162,6 +162,6 @@ After writing `02-implementation.md`, the assistant MUST:
 
 In Fix-up Mode, the assistant MUST instead confirm the file path, list the tasks appended to phase X, and STOP.
 
-In Revision Mode, the assistant MUST instead confirm the file path, list each change made to the plan, tell the user to run `/dcheckplan` again, and STOP.
+In Revision Mode, the assistant MUST instead confirm the file path, list each change made to the plan, and STOP.
 
 The assistant MUST NOT proceed into verification planning or execution of the proposed plan.

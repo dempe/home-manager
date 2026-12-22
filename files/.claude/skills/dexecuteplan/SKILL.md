@@ -17,9 +17,9 @@ The assistant MUST verify that the following files exist:
 - `.agents/plans/{plan-name}/02-implementation.md`
 - `.agents/plans/{plan-name}/03-plan-check.md`
 
-If either the scope or the implementation artifact do not exist, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
+If either the scope or the implementation artifact does not exist, the assistant MUST abort and report which one is missing.
 
-The plan MUST have passed validation before any task is executed. The assistant MUST abort and tell the user to run `/dcheckplan` if `03-plan-check.md` is missing, or if its frontmatter `date` is earlier than the `date` of `02-implementation.md`. If `03-plan-check.md` reports any FAIL, the assistant MUST abort and tell the user to run `/dplan` to revise the plan.
+The plan MUST have passed validation before any task is executed. The assistant MUST abort and report the reason if `03-plan-check.md` is missing, if its frontmatter `date` is earlier than the `date` of `02-implementation.md`, or if it reports any FAIL.
 
 The assistant MUST treat `01-scope.md`, `02-implementation.md` and `03-plan-check.md` as immutable (EXCEPT for checkboxes in `02-implementation.md`). Checking a box MUST NOT change the frontmatter `date` of `02-implementation.md`.
 
@@ -27,7 +27,7 @@ The assistant MUST treat `01-scope.md`, `02-implementation.md` and `03-plan-chec
 
 Each run of this skill executes exactly one phase: the **current phase**, which is the first phase in `02-implementation.md` with an unchecked task. If every task is already checked, the agent MUST report that there is nothing to execute and STOP.
 
-If the current phase is not the first phase and none of its tasks is checked yet, the previous phase MUST have passed verification before the current phase starts. The assistant MUST abort and tell the user to run `/dcheckimpl` if `04-verification-{previous phase}.md` is missing or its frontmatter `date` is earlier than the `date` of `02-implementation.md`. If that report's overall result is FAIL, the assistant MUST abort and tell the user to run `/dplan`.
+If the current phase is not the first phase and none of its tasks is checked yet, the previous phase MUST have passed verification before the current phase starts. The assistant MUST abort and report the reason if `04-verification-{previous phase}.md` is missing, if its frontmatter `date` is earlier than the `date` of `02-implementation.md`, or if its overall result is FAIL.
 
 When every task in the current phase is checked, the agent MUST check the phase's own checkbox in the Phases list of `02-implementation.md`, report, and STOP. The agent MUST NOT start the next phase.
 

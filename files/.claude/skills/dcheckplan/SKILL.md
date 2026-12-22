@@ -16,7 +16,7 @@ The assistant MUST verify that the following files exist:
 - `.agents/plans/{plan-name}/01-scope.md`
 - `.agents/plans/{plan-name}/02-implementation.md`
 
-If either artifact is missing, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
+If either artifact is missing, the assistant MUST abort and report which one is missing.
 
 The assistant MUST treat all inputs as immutable.
 
@@ -106,5 +106,4 @@ After writing `03-plan-check.md`, the assistant MUST:
 
 * Confirm the file path.
 * State PASS or FAIL for each check.
-* If anything failed, tell the user to run `/dplan` to revise the plan. If everything passed, state the plan is ready for `/dexecuteplan`.
 * STOP.

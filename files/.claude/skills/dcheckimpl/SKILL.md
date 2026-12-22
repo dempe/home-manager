@@ -16,7 +16,7 @@ The assistant MUST verify that the following files exist:
 - `.agents/plans/{plan-name}/01-scope.md`
 - `.agents/plans/{plan-name}/02-implementation.md`
 
-If either artifact is missing, the assistant MUST abort and instruct the user to complete the respective stage(s) first.
+If either artifact is missing, the assistant MUST abort and report which one is missing.
 
 The assistant MUST treat `01-scope.md` and `02-implementation.md` as immutable.
 
@@ -143,7 +143,7 @@ After writing `04-verification-{phase}.md`, the assistant MUST:
 
 * Confirm the file path.
 * State the overall result and the counts.
-* List any FAIL requirements and review findings, and tell the user to run `/dplan` to append tasks that address them, or `/dscope` if a requirement itself is defective.
+* List any FAIL requirements and review findings.
 * STOP.
 
 The assistant MUST NOT proceed into implementation or further planning.
