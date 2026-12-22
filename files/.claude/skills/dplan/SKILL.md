@@ -1,6 +1,6 @@
 ---
 name: dplan
-description: Produce a detailed implementation plan from an existing discovery artifact. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
+description: Produce a detailed implementation plan from an existing discovery artifact, or extend an existing plan with tasks for requirements that failed verification. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
 ---
 
 # Planning Stage
@@ -38,7 +38,23 @@ This stage MUST end after persisting `02-implementation.md`.
 
 This stage MUST write: `.agents/plans/{plan-name}/02-implementation.md`.
 
-If the file already exists, the assistant MUST ask whether it should be overwritten.
+If the file already exists and Fix-up Mode does not apply, the assistant MUST ask whether it should be overwritten.
+
+## Fix-up Mode
+
+Fix-up Mode applies when `02-implementation.md` and `04-verification.md` both exist in the plan directory and `04-verification.md` lists at least one requirement as FAIL.
+
+In Fix-up Mode, the assistant:
+
+* MUST NOT ask whether to overwrite `02-implementation.md`.
+* MUST treat `04-verification.md` as immutable, like `01-scope.md`.
+* MUST NOT change any existing phase, task, checkbox, or dependency entry in `02-implementation.md`. Changes are append-only.
+* MUST append exactly one new phase, labeled with the letter after the last existing phase, whose tasks together address every FAIL requirement.
+* MUST label the new tasks continuing from the highest existing task number, in the same task format, each referencing the requirement(s) it addresses.
+* MUST append dependency entries for the new tasks, which MAY depend on existing tasks.
+* MUST describe the new phase by what it accomplishes, not as a correction of earlier work.
+
+If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead tell the user to revisit the scope with `/dscope`, and STOP.
 
 ## Planning Requirements
 
@@ -121,5 +137,7 @@ After writing `02-implementation.md`, the assistant MUST:
 * Confirm the file path.
 * Summarize the implementation approach briefly.
 * STOP.
+
+In Fix-up Mode, the assistant MUST instead confirm the file path, list the appended phase and its tasks, and STOP.
 
 The assistant MUST NOT proceed into verification planning or execution of the proposed plan.

@@ -102,7 +102,7 @@ After writing `04-verification.md`, the assistant MUST:
 
 * Confirm the file path.
 * Summarize the pass/fail count.
-* Highlight any FAIL requirements that require a new planning cycle.
+* List any FAIL requirements and tell the user to run `/dplan` to append tasks that address them, or `/dscope` if a requirement itself is defective.
 * STOP.
 
 The assistant MUST NOT proceed into implementation or further planning.
