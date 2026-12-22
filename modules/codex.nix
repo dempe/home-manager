@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   home.file = {
@@ -9,5 +9,6 @@
     ".codex/skills/dcheckplan/SKILL.md".source = ../files/.claude/skills/dcheckplan/SKILL.md;
     ".codex/skills/dcompleteplan/SKILL.md".source = ../files/.claude/skills/dcompleteplan/SKILL.md;
     ".codex/skills/clear/SKILL.md".source = ../files/.claude/skills/clear/SKILL.md;
+    ".codex/skills/drun".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/files/.claude/skills/drun";
   };
 }

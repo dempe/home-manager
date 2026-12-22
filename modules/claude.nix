@@ -17,5 +17,6 @@
     ".claude/skills/dcheckplan/SKILL.md".source = ../files/.claude/skills/dcheckplan/SKILL.md;
     ".claude/skills/dcompleteplan/SKILL.md".source = ../files/.claude/skills/dcompleteplan/SKILL.md;
     ".claude/skills/clear/SKILL.md".source = ../files/.claude/skills/clear/SKILL.md;
+    ".claude/skills/drun".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/files/.claude/skills/drun";
   };
 }
