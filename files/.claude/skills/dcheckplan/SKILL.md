@@ -59,13 +59,13 @@ A task that fails either condition is a traceability error.
 
 The Dependencies section of `02-implementation.md` is a Mermaid flowchart in which an edge `Ta --> Tb` means `Tb` depends on `Ta`. The assistant MUST verify the following:
 
-1. **Valid graph.** The section contains exactly one `mermaid` code block starting with `graph TD`, and every task in the Tasks section appears in it as a node.
+1. **Valid graph.** The section contains exactly one `mermaid` code block starting with `graph TD`, and every task in the Tasks section is declared in it exactly once as a node whose ID is the task label (e.g. `T3[T3: short name]`).
 
 2. **No cycles.** The dependency graph MUST be acyclic. If T1 depends on T2, T2 MUST NOT depend on T1 (directly or transitively).
 
 3. **Phase ordering.** If T1 is in Phase A and T2 is in Phase B, T2 MUST NOT be a dependency of T1 (forward-only: tasks in earlier phases cannot depend on tasks in later phases).
 
-4. **All referenced tasks exist.** Every node in the graph MUST be a task label that exists in the Tasks section.
+4. **All referenced tasks exist.** Every node ID in the graph, whether declared or used in an edge, MUST be a task label that exists in the Tasks section.
 
 ## File Format
 

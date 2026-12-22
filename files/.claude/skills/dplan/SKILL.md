@@ -71,7 +71,7 @@ In Fix-up Mode, the assistant:
 * MUST NOT change any existing task or graph edge in `02-implementation.md`, or any checkbox other than phase X's own. Changes are otherwise append-only.
 * MUST append tasks to the end of phase X's task list that together address every FAIL requirement and every code review finding in the report.
 * MUST label the new tasks continuing from the highest existing task number, in the same task format. Each task MUST reference the requirement(s) it addresses; for a code review finding, these are the requirement(s) the finding names.
-* MUST add the new tasks as nodes to the Mermaid graph, with edges for their dependencies, which MAY be on existing tasks in phase X or earlier phases.
+* MUST declare the new tasks as labeled nodes in the Mermaid graph, with edges for their dependencies, which MAY be on existing tasks in phase X or earlier phases.
 * MUST uncheck phase X's own checkbox in the Phases list, since the phase has work again.
 
 If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead report the defective requirement and why it is defective, and STOP.
@@ -120,6 +120,29 @@ All phases MUST:
 - [ ] **Phase B**: {name} -- {description}
 ... etc.
 
+## Dependencies
+
+The inter-task ordering constraints, as a single Mermaid flowchart in a `mermaid` code block. The graph MUST:
+
+* Start with `graph TD`.
+* Declare every task as a node exactly once, with the task label as the node ID and a short label: `T0[T0: Add test project]`. Tasks with no dependencies MUST be declared too. Labels MUST be under 40 characters and MUST NOT contain brackets, quotes, or `|`.
+* Contain one edge `Ta --> Tb` for each blocking relationship, using node IDs only, meaning `Tb` depends on `Ta` and cannot start until `Ta` is complete.
+* Contain nothing else: no subgraphs, styling, or edge labels.
+
+```mermaid
+graph TD
+  T0[T0: Add test project]
+  T1[T1: Characterize predicates]
+  T2[T2: Characterize data server]
+  T3[T3: Remove placeholder tests]
+  T0 --> T1
+  T0 --> T2
+  T1 --> T3
+  T2 --> T3
+```
+
+Installing software dependencies (packages, libraries, toolchains) MUST be captured as tasks in the Tasks section, not here.
+
 ## Tasks
 
 A task is anything required to meet the stated requirements in `01-scope.md`. A task MAY be a dependency, code change, artifact, etc.
@@ -141,25 +164,6 @@ All implementation tasks MUST:
 
 - [ ] **T2** (FR22): {description}
 - [ ] **T3** (NFR11): {description}
-
-## Dependencies
-
-The inter-task ordering constraints, as a single Mermaid flowchart in a `mermaid` code block. The graph MUST:
-
-* Start with `graph TD`.
-* Contain every task as a node, labeled by its task label (`T0`, `T1`, etc.), including tasks with no dependencies.
-* Contain one edge `Ta --> Tb` for each blocking relationship, meaning `Tb` depends on `Ta` and cannot start until `Ta` is complete.
-* Contain nothing else: no subgraphs, styling, or node descriptions.
-
-```mermaid
-graph TD
-  T0 --> T1
-  T0 --> T2
-  T1 --> T3
-  T2 --> T3
-```
-
-Installing software dependencies (packages, libraries, toolchains) MUST be captured as tasks in the Tasks section, not here.
 
 ````
 
