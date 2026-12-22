@@ -9,7 +9,7 @@ The goal of this skill is to take a loosely specified problem, and generate a mo
 
 A slug should be derived from the user's request.  Let's call it `{plan-name}`. Use that slug to find a file, `./.agents/plans/{plan-name}/00-problem.md`. Alternatively, there may be a `resources` directory with the problem description in the plan directory.
 
-If no arguments were provided, the assistant MUST STOP and ask the user to describe the project goal before proceeding.
+If no slug can be derived, or neither `00-problem.md` nor a `resources` directory exists in the plan directory, the assistant MUST abort and report what is missing.
 
 The assistant MUST NOT perform implementation planning, verification planning, or execution during this stage.
 
@@ -34,11 +34,11 @@ The assistant MUST derive `{plan-name}` from the user request.
 
 This stage MUST write: `.agents/plans/{plan-name}/01-scope.md`
 
-If the file already exists, the assistant MUST ask the user whether the scoping stage should be overwritten.
+If the file already exists, the assistant MUST NOT overwrite it. It MUST abort and report that the scope already exists.
 
 ## Discovery Requirements
 
-The assistant MUST work collaboratively with the user to understand:
+The assistant MUST work without asking the user anything. It MUST establish the following from the problem description, the `resources` directory, and the existing codebase:
 
 * The desired end state.
 * Functional requirements.
@@ -47,7 +47,7 @@ The assistant MUST work collaboratively with the user to understand:
 * Architectural considerations.
 * Known assumptions.
 
-The assistant SHOULD ask clarifying questions when requirements are ambiguous or incomplete.
+Where the problem description is ambiguous or incomplete, the assistant MUST choose the most reasonable interpretation and record it as an assumption (`A0`..`An`) rather than asking.
 
 ## File Format
 

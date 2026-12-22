@@ -7,7 +7,7 @@ description: Produce a detailed implementation plan from an existing discovery a
 
 Begin by deriving a slug, `{plan-name}`, from the user's request. Use it to locate the plan directory at `./.agents/plans/{plan-name}/`.
 
-If no argument was provided, the assistant MUST ask for the plan directory path before proceeding.
+If no slug can be derived, the assistant MUST abort and report that the plan directory is unknown.
 
 ## Required Inputs
 
@@ -38,7 +38,7 @@ This stage MUST end after persisting `02-implementation.md`.
 
 This stage MUST write: `.agents/plans/{plan-name}/02-implementation.md`.
 
-If the file already exists, the assistant MUST check the modes below in order: Revision Mode, then Fix-up Mode. If neither applies, the assistant MUST ask whether `02-implementation.md` should be overwritten.
+If the file already exists, the assistant MUST check the modes below in order: Revision Mode, then Fix-up Mode. If neither applies, the assistant MUST NOT overwrite the plan. It MUST abort and report that the plan already exists and no revision or fix-up applies.
 
 In either mode, the assistant MUST update the `date` in the frontmatter of `02-implementation.md` to the current time.
 
@@ -50,13 +50,12 @@ If `03-plan-check.md` reports a FAIL but its `date` is earlier than that of `02-
 
 In Revision Mode, the assistant:
 
-* MUST NOT ask whether to overwrite `02-implementation.md`.
 * MUST treat `03-plan-check.md` as immutable, like `01-scope.md`.
 * MUST apply every `Required change` in `03-plan-check.md` to `02-implementation.md`, editing it in place.
 * MUST NOT change tasks that are already checked, since they have been executed. Unchecked tasks, phases with no checked tasks, and dependency entries between unchecked tasks MAY be added, changed, or removed.
 * MUST keep the plan describing the work as it now stands, with no notes about what was revised or why.
 
-If a `Required change` cannot be applied without changing a checked task or `01-scope.md`, the assistant MUST NOT apply it. It MUST tell the user which change is blocked and why, and STOP.
+If a `Required change` cannot be applied without changing a checked task or `01-scope.md`, the assistant MUST NOT apply it. It MUST report which change is blocked and why, and STOP.
 
 ## Fix-up Mode
 
@@ -68,7 +67,6 @@ If those conditions hold but phase X still has unchecked tasks, the failures hav
 
 In Fix-up Mode, the assistant:
 
-* MUST NOT ask whether to overwrite `02-implementation.md`.
 * MUST treat the verification reports as immutable, like `01-scope.md`.
 * MUST NOT change any existing task or dependency entry in `02-implementation.md`, or any checkbox other than phase X's own. Changes are otherwise append-only.
 * MUST append tasks to the end of phase X's task list that together address every FAIL requirement and every code review finding in the report.
@@ -80,7 +78,7 @@ If a FAIL stems from a defective requirement in `01-scope.md` rather than from m
 
 ## Planning Requirements
 
-The assistant MUST collaborate with the user regarding:
+The assistant MUST work without asking the user anything. It MUST decide the following itself, from `01-scope.md` and the existing codebase, and state the decisions in the Architecture section:
 
 * Architectural approach.
 * Technology choices.
