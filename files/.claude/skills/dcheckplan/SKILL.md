@@ -74,6 +74,7 @@ The plan check artefact MUST conform to the following format:
 stage: check-plan
 name: {plan-name}
 date: YYYY-MM-DD HH:mm:ss
+result: {PASS or FAIL}
 ---
 
 ## Summary
@@ -103,6 +104,8 @@ PASS or FAIL for each of: no cycles, phase ordering, all referenced tasks exist.
 - [ ] **T5 → T2** (FAIL: phase ordering): {the problem}
   - Required change: {what the plan must change}
 ```
+
+The frontmatter `result` MUST be `PASS` if every check passed and `FAIL` otherwise.
 
 Every FAIL entry MUST include a `Required change` concrete enough that the planning stage can apply it without further analysis.
 

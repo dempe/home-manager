@@ -44,9 +44,9 @@ In either mode, the assistant MUST update the `date` in the frontmatter of `02-i
 
 ## Revision Mode
 
-Revision Mode applies when `03-plan-check.md` exists, reports at least one FAIL, and its frontmatter `date` is later than the `date` of `02-implementation.md`.
+Revision Mode applies when `03-plan-check.md` exists, its frontmatter `result` is `FAIL`, and its frontmatter `date` is later than the `date` of `02-implementation.md`.
 
-If `03-plan-check.md` reports a FAIL but its `date` is earlier than that of `02-implementation.md`, the check is out of date. The assistant MUST NOT change the plan. It MUST report that the check is out of date, and STOP.
+If the `result` of `03-plan-check.md` is `FAIL` but its `date` is earlier than that of `02-implementation.md`, the check is out of date. The assistant MUST NOT change the plan. It MUST report that the check is out of date, and STOP.
 
 In Revision Mode, the assistant:
 
@@ -61,7 +61,7 @@ If a `Required change` cannot be applied without changing a checked task or `01-
 
 The plan directory holds one verification report per phase, `04-verification-phase-{phase}.md` (e.g. `04-verification-phase-A.md`). The newest report is the one with the latest frontmatter `date`; its `phase` is called phase X below.
 
-Fix-up Mode applies when the newest report has an overall result of FAIL and its `date` is later than the `date` of `02-implementation.md`.
+Fix-up Mode applies when the newest report's frontmatter `result` is `FAIL` and its `date` is later than the `date` of `02-implementation.md`.
 
 If those conditions hold but phase X still has unchecked tasks, the failures have already been planned for. The assistant MUST NOT append tasks or offer to overwrite the plan. It MUST report that phase X has unchecked tasks, and STOP.
 

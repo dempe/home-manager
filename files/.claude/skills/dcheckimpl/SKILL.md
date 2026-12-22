@@ -84,7 +84,7 @@ Every finding is a FAIL. Style, naming, and other matters that do not cause wron
 
 ## Overall Result
 
-The overall result is **PASS** only if no requirement is FAIL, the code review has no findings, and the test suite passes. Otherwise it is **FAIL**. Pending requirements do not affect the overall result.
+The overall result is **PASS** only if no requirement is FAIL, the code review has no findings, and the test suite passes. Otherwise it is **FAIL**. Pending requirements do not affect the overall result. The overall result MUST be recorded in the frontmatter `result` field, and the number of Pending requirements in the `pending` field.
 
 ## File Format
 
@@ -96,6 +96,8 @@ stage: verify
 name: {plan-name}
 phase: {phase}
 date: YYYY-MM-DD HH:mm:ss
+result: {PASS or FAIL}
+pending: {number of Pending requirements}
 ---
 
 ## Summary

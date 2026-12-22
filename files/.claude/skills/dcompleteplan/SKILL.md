@@ -18,8 +18,8 @@ The plan MUST have passed verification of its last phase before it is archived. 
 - `02-implementation.md` has any unchecked task.
 - `04-verification-phase-{last phase}.md` does not exist in the plan directory.
 - Its frontmatter `date` is earlier than the `date` of `02-implementation.md`, so the verification predates the current plan.
-- Its overall result is FAIL.
-- It lists any requirement as Pending.
+- Its frontmatter `result` is not `PASS`.
+- Its frontmatter `pending` is not `0`.
 
 The assistant MUST create `./.agents/completed-plans/` if it does not already exist.
 
