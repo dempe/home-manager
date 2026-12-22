@@ -52,7 +52,7 @@ In Revision Mode, the assistant:
 
 * MUST treat `03-plan-check.md` as immutable, like `01-scope.md`.
 * MUST apply every `Required change` in `03-plan-check.md` to `02-implementation.md`, editing it in place.
-* MUST NOT change tasks that are already checked, since they have been executed. Unchecked tasks, phases with no checked tasks, and dependency entries between unchecked tasks MAY be added, changed, or removed.
+* MUST NOT change tasks that are already checked, since they have been executed. Unchecked tasks, phases with no checked tasks, and graph edges between unchecked tasks MAY be added, changed, or removed.
 * MUST keep the plan describing the work as it now stands, with no notes about what was revised or why.
 
 If a `Required change` cannot be applied without changing a checked task or `01-scope.md`, the assistant MUST NOT apply it. It MUST report which change is blocked and why, and STOP.
@@ -68,10 +68,10 @@ If those conditions hold but phase X still has unchecked tasks, the failures hav
 In Fix-up Mode, the assistant:
 
 * MUST treat the verification reports as immutable, like `01-scope.md`.
-* MUST NOT change any existing task or dependency entry in `02-implementation.md`, or any checkbox other than phase X's own. Changes are otherwise append-only.
+* MUST NOT change any existing task or graph edge in `02-implementation.md`, or any checkbox other than phase X's own. Changes are otherwise append-only.
 * MUST append tasks to the end of phase X's task list that together address every FAIL requirement and every code review finding in the report.
 * MUST label the new tasks continuing from the highest existing task number, in the same task format. Each task MUST reference the requirement(s) it addresses; for a code review finding, these are the requirement(s) the finding names.
-* MUST append dependency entries for the new tasks, which MAY depend on existing tasks in phase X or earlier phases.
+* MUST add the new tasks as nodes to the Mermaid graph, with edges for their dependencies, which MAY be on existing tasks in phase X or earlier phases.
 * MUST uncheck phase X's own checkbox in the Phases list, since the phase has work again.
 
 If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead report the defective requirement and why it is defective, and STOP.
@@ -91,7 +91,7 @@ The assistant MUST work without asking the user anything. It MUST decide the fol
 
 The implementation file MUST conform to the following example format:
 
-```
+````
 --- 
 stage: plan
 name: {plan-name}
@@ -144,11 +144,24 @@ All implementation tasks MUST:
 
 ## Dependencies
 
-A dependency graph describing the inter-task ordering constraints. Each entry MUST reference task labels (`T0`, `T1`, etc.) and describe the blocking relationship.
+The inter-task ordering constraints, as a single Mermaid flowchart in a `mermaid` code block. The graph MUST:
+
+* Start with `graph TD`.
+* Contain every task as a node, labeled by its task label (`T0`, `T1`, etc.), including tasks with no dependencies.
+* Contain one edge `Ta --> Tb` for each blocking relationship, meaning `Tb` depends on `Ta` and cannot start until `Ta` is complete.
+* Contain nothing else: no subgraphs, styling, or node descriptions.
+
+```mermaid
+graph TD
+  T0 --> T1
+  T0 --> T2
+  T1 --> T3
+  T2 --> T3
+```
 
 Installing software dependencies (packages, libraries, toolchains) MUST be captured as tasks in the Tasks section, not here.
 
-```
+````
 
 ## Commit
 
