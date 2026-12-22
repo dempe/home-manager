@@ -60,19 +60,21 @@ If a `Required change` cannot be applied without changing a checked task or `01-
 
 ## Fix-up Mode
 
-Fix-up Mode applies when `02-implementation.md` and `04-verification.md` both exist in the plan directory and `04-verification.md` lists at least one requirement as FAIL.
+The plan directory holds one verification report per phase, `04-verification-{phase}.md` (e.g. `04-verification-A.md`). The newest report is the one with the latest frontmatter `date`; its `phase` is called phase X below.
 
-If those conditions hold but `02-implementation.md` still has unchecked tasks, the FAILs have already been planned for. The assistant MUST NOT append tasks or offer to overwrite the plan. It MUST tell the user to run `/dexecuteplan` and then `/dcheckimpl`, and STOP.
+Fix-up Mode applies when the newest report has an overall result of FAIL and its `date` is later than the `date` of `02-implementation.md`.
+
+If those conditions hold but phase X still has unchecked tasks, the failures have already been planned for. The assistant MUST NOT append tasks or offer to overwrite the plan. It MUST tell the user to run `/dexecuteplan` and then `/dcheckimpl`, and STOP.
 
 In Fix-up Mode, the assistant:
 
 * MUST NOT ask whether to overwrite `02-implementation.md`.
-* MUST treat `04-verification.md` as immutable, like `01-scope.md`.
-* MUST NOT change any existing phase, task, checkbox, or dependency entry in `02-implementation.md`. Changes are append-only.
-* MUST append exactly one new phase, labeled with the letter after the last existing phase, whose tasks together address every FAIL requirement.
-* MUST label the new tasks continuing from the highest existing task number, in the same task format, each referencing the requirement(s) it addresses.
-* MUST append dependency entries for the new tasks, which MAY depend on existing tasks.
-* MUST describe the new phase by what it accomplishes, not as a correction of earlier work.
+* MUST treat the verification reports as immutable, like `01-scope.md`.
+* MUST NOT change any existing task or dependency entry in `02-implementation.md`, or any checkbox other than phase X's own. Changes are otherwise append-only.
+* MUST append tasks to the end of phase X's task list that together address every FAIL requirement and every code review finding in the report.
+* MUST label the new tasks continuing from the highest existing task number, in the same task format. Each task MUST reference the requirement(s) it addresses; for a code review finding, these are the requirement(s) the finding names.
+* MUST append dependency entries for the new tasks, which MAY depend on existing tasks in phase X or earlier phases.
+* MUST uncheck phase X's own checkbox in the Phases list, since the phase has work again.
 
 If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead tell the user to revisit the scope with `/dscope`, and STOP.
 
@@ -158,7 +160,7 @@ After writing `02-implementation.md`, the assistant MUST:
 * Summarize the implementation approach briefly.
 * STOP.
 
-In Fix-up Mode, the assistant MUST instead confirm the file path, list the appended phase and its tasks, and STOP.
+In Fix-up Mode, the assistant MUST instead confirm the file path, list the tasks appended to phase X, and STOP.
 
 In Revision Mode, the assistant MUST instead confirm the file path, list each change made to the plan, tell the user to run `/dcheckplan` again, and STOP.
 
