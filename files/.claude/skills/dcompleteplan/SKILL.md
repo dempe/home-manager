@@ -7,7 +7,7 @@ description: Archive a completed plan directory to completed-plans
 
 Begin by deriving a slug, `{plan-name}`, from the user's request.
 
-If no argument was provided, the assistant MUST ask for the plan slug and STOP.
+If no slug can be derived, the assistant MUST abort and report that the plan directory is unknown.
 
 ## Procedure
 
