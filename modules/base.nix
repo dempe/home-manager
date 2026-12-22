@@ -19,6 +19,7 @@
     LANGUAGE = "en_US.UTF-8";
     LC_CTYPE = "en_US.UTF-8";
     LESSHISTFILE = "${config.xdg.dataHome}/less/history";
+    HOME_MANAGER_BACKUP_EXT = "backup";
   };
 
   # Let Home Manager install and manage itself.
