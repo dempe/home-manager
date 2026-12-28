@@ -33,6 +33,6 @@ git mv .agents/plans/{plan-name} .agents/completed-plans/{plan-name}
 
 The assistant MUST commit the move in a commit of its own that contains nothing else. Other changes in the working tree MUST NOT be staged.
 
-The subject line MUST start with a capitalized imperative verb and MUST be under 60 characters, e.g. `Archive {plan-name} plan`. The commit MUST NOT have a body, trailers, or attribution such as `Co-Authored-By`.
+The subject line MUST start with a capitalized imperative verb and MUST be under 60 characters, e.g. `Archive {plan-name} plan`. The commit MUST NOT have a body, apart from attribution trailers such as `Co-Authored-By`.
 
 The assistant MUST confirm the new location and STOP.

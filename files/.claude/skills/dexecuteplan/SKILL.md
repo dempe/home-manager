@@ -68,7 +68,7 @@ When a task satisfies several requirements, list them all, e.g. `{plan-name}: T4
 
 The subject line MUST start with a capitalized imperative verb describing the change and MUST be under 60 characters, e.g. `Reject orders older than 14 days`. One blank line MUST separate the subject from the body.
 
-The commit message MUST NOT contain anything beyond the subject and that one body line: no further paragraphs, trailers, or attribution such as `Co-Authored-By`.
+The commit message MUST NOT contain anything beyond the subject, that one body line, and any attribution trailers such as `Co-Authored-By`. One blank line MUST separate the body line from the trailers.
 
 ## Completion
 
