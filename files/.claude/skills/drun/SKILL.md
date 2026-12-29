@@ -22,7 +22,7 @@ The slug and the problem MUST each be passed as a single, correctly shell-quoted
 
 The assistant MUST NOT run any pipeline stage itself, and MUST NOT edit the plan files while the run is in progress.
 
-Once the command has started, the assistant MUST report that the run is in progress and where its logs are (the directory printed on the first line of its output), and STOP. When the command exits, the assistant MUST report its last lines: either that the plan is complete, or the reason it stopped and the log to look at.
+Once the command has started, the assistant MUST report that the run is in progress and where its logs are (the directory printed on the first line of its output), and STOP. When the command exits, the assistant MUST report its last lines: either that the plan is complete, with any non-blocking findings left to review, or the reason it stopped, including the stage's own explanation, and the log to look at.
 
 Each run keeps two records:
 

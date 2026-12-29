@@ -55,13 +55,13 @@ elif [ "${FAKE_IDLE:-}" != "$stage" ]; then
     dplan) printf -- '---\ndate: %s\n---\n### Phase A\n- [ ] **T0** task\n' "$now" > "$plan/02-implementation.md" ;;
     dcheckplan) printf -- '---\ndate: %s\nresult: PASS\n---\n' "$now" > "$plan/03-plan-check.md" ;;
     dexecuteplan) sed 's/- \[ \]/- [x]/' "$plan/02-implementation.md" > "$HOME/plan" && cp "$HOME/plan" "$plan/02-implementation.md" ;;
-    dcheckimpl) printf -- '---\ndate: %s\nresult: PASS\npending: 0\n---\n' "$now" > "$plan/04-verification-phase-A.md" ;;
+    dcheckimpl) printf -- '---\ndate: %s\nresult: %s\npending: 0\nnotes: %s\n---\n\n## Summary\n\nVerdict from the report.\n\n## Requirements\n\nDetails.\n' "$now" "${FAKE_VERDICT:-PASS}" "${FAKE_NOTES:-0}" > "$plan/04-verification-phase-A.md" ;;
     dcompleteplan) mkdir -p .agents/completed-plans && git mv "$plan" ".agents/completed-plans/$slug" ;;
   esac
   git add -A
-  git commit -q -m "Run $stage"
+  git commit -q --allow-empty -m "Run $stage"
 fi
-echo '{"type":"result","is_error":'"$is_error"',"session_id":"session-'"$stage"'","num_turns":2,"total_cost_usd":0.5,"modelUsage":{"model-a":{"inputTokens":1,"outputTokens":2,"cacheReadInputTokens":3,"cacheCreationInputTokens":4},"model-b":{"inputTokens":10,"outputTokens":20,"cacheReadInputTokens":30,"cacheCreationInputTokens":40}}}'
+echo '{"type":"result","is_error":'"$is_error"',"session_id":"session-'"$stage"'","num_turns":2,"result":"Explanation from '"$stage"'.\\nSecond line.","total_cost_usd":0.5,"modelUsage":{"model-a":{"inputTokens":1,"outputTokens":2,"cacheReadInputTokens":3,"cacheCreationInputTokens":4},"model-b":{"inputTokens":10,"outputTokens":20,"cacheReadInputTokens":30,"cacheCreationInputTokens":40}}}'
 FAKE
   chmod +x "$BATS_TEST_TMPDIR/bin/claude"
 }
@@ -122,6 +122,45 @@ FAKE
   [ "$status" -eq 1 ]
   [[ "$output" == *"dplan made no progress"* ]]
   jq -se '.[1] | .status == "no progress" and .commits == []' "$PLAN/run-log.jsonl"
+}
+
+@test "a stage that stops the run has its own explanation printed" {
+  FAKE_IDLE=dplan run bash "$DRUN" demo "a problem"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"Explanation from dplan."* ]]
+  [[ "$output" == *"Second line."* ]]
+  FAKE_ERROR=dplan run bash "$DRUN" demo
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"Explanation from dplan."* ]]
+}
+
+@test "a failed verification without a planned fix names the report and its summary" {
+  FAKE_VERDICT=FAIL FAKE_NOTES=0 run bash "$DRUN" demo "a problem" --max-rounds 1
+  [ "$status" -eq 1 ]
+  FAKE_IDLE=dplan run bash "$DRUN" demo
+  echo "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"dplan planned no fix for phase A verification $PLAN/04-verification-phase-A.md"* ]]
+  [[ "$output" == *"Verdict from the report."* ]]
+  [[ "$output" == *"Explanation from dplan."* ]]
+}
+
+@test "running out of rounds prints the summary of the failing report" {
+  FAKE_VERDICT=FAIL run bash "$DRUN" demo "a problem" --max-rounds 1
+  echo "$output"
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"still fails after 1 rounds"* ]]
+  [[ "$output" == *"Verdict from the report."* ]]
+  [[ "$output" != *"Details."* ]]
+}
+
+@test "completion points to non-blocking findings only when there are any" {
+  FAKE_NOTES=2 run bash "$DRUN" demo "a problem"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"2 non-blocking finding(s) to review in $DONE/04-verification-phase-A.md"* ]]
+  run bash "$DRUN" other "a problem"
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"non-blocking"* ]]
 }
 
 @test "resuming keeps earlier logs and appends to the summary" {

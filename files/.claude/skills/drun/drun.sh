@@ -191,6 +191,30 @@ stream_session() {
   jq -Rnr 'first(inputs | fromjson? | select(type == "object") | .session_id // empty)' "$1"
 }
 
+explain_stage() {
+  local text
+  text="$(final_result "$log" | jq -r '.result // empty')"
+  [ -n "$text" ] || return 0
+  printf 'drun: %s said:\n%s\n' "$stage" "$text" >&2
+}
+
+explain_report() {
+  printf 'drun: summary of %s:\n' "$1" >&2
+  awk '/^## / { inside = ($0 == "## Summary"); next } inside && NF' "$1" >&2
+}
+
+report_completion() {
+  echo "drun: $SLUG is complete in $DONE"
+  local report="" candidate notes
+  for candidate in "$DONE"/04-verification-phase-*.md; do
+    if [ -f "$candidate" ]; then report="$candidate"; fi
+  done
+  notes="$(fm "$report" notes)"
+  if [[ "$notes" =~ ^[1-9][0-9]*$ ]]; then
+    echo "drun: $notes non-blocking finding(s) to review in $report"
+  fi
+}
+
 stage_verdict() {
   case "$stage" in
     dcheckplan) fm "$PLAN/03-plan-check.md" result ;;
@@ -290,9 +314,11 @@ run_agent() {
 while :; do
   read -r stage detail detail2 <<< "$(next_stage)" || true
 
+  report=""
+  what=""
   case "$stage" in
     done)
-      echo "drun: $SLUG is complete in $DONE"
+      report_completion
       exit 0
       ;;
     stuck:)
@@ -301,16 +327,21 @@ while :; do
     dplan)
       if [ "${detail:-}" = "revise" ]; then
         key="revise"
-        what="plan check $PLAN/03-plan-check.md"
+        report="$PLAN/03-plan-check.md"
+        what="plan check $report"
       elif [ "${detail:-}" = "fixup" ]; then
         key="fixup-$detail2"
-        what="phase $detail2 verification $PLAN/04-verification-phase-$detail2.md"
+        report="$PLAN/04-verification-phase-$detail2.md"
+        what="phase $detail2 verification $report"
       else
         key=""
       fi
       if [ -n "$key" ]; then
         ROUNDS[$key]=$(( ${ROUNDS[$key]:-0} + 1 ))
-        [ "${ROUNDS[$key]}" -le "$MAX_ROUNDS" ] || die "stopped: $what still fails after $MAX_ROUNDS rounds"
+        if [ "${ROUNDS[$key]}" -gt "$MAX_ROUNDS" ]; then
+          explain_report "$report"
+          die "stopped: $what still fails after $MAX_ROUNDS rounds"
+        fi
       fi
       ;;
   esac
@@ -327,22 +358,27 @@ while :; do
   stage_running=1
   if ! run_agent; then
     record_stage error
+    explain_stage
     die "stopped: $stage exited with an error; see $log and ${log%.jsonl}.stderr.log"
   fi
   if [ "$(final_result "$log" | jq -r 'if . == null then "missing" else .is_error end')" != "false" ]; then
     record_stage error
+    explain_stage
     die "stopped: $stage reported an error; see $log"
   fi
 
   if [ "$stage" = "dcompleteplan" ] && [ -d "$DONE" ] && [ ! -d "$PLAN" ]; then
     record_stage ok
-    echo "drun: $SLUG is complete in $DONE"
+    report_completion
     exit 0
   fi
 
   read -r a b c <<< "$(next_stage)" || true
   if [ "$(git rev-parse HEAD)" = "$before_head" ] && [ "$a ${b:-} ${c:-}" = "$before_stage" ]; then
     record_stage "no progress"
+    if [ -n "$report" ]; then explain_report "$report"; fi
+    explain_stage
+    if [ -n "$what" ]; then die "stopped: dplan planned no fix for $what; see $log"; fi
     die "stopped: $stage made no progress; see $log"
   fi
   record_stage ok
