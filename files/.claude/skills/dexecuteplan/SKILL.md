@@ -48,11 +48,13 @@ For each implementation task, the agent MUST:
 2. Implement the minimum change required.
 3. Verify the test passes.
 4. Refactor if appropriate.
-5. Verify all relevant tests pass, apart from those listed under Known Failures in the Test Baseline section of `02-implementation.md`. A known failure MUST NOT be worked on unless a task calls for it.
+5. Run every `fast` command in the Test Baseline section of `02-implementation.md` whose suite exists, and verify that nothing fails except the known failures listed there. A known failure MUST NOT be worked on unless a task calls for it.
+
+The `slow` commands MUST NOT be run in this stage. They run once per phase, during verification. If a task adds or changes tests in a slow suite, or changes the code they exercise directly, only those tests are run, selected with a filter. A command without a label counts as fast until it is seen to take more than 30 seconds, and as slow after that.
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
-After completing a task and verifying all relevant tests pass, the corresponding checkbox in `02-implementation.md` MUST be checked before proceeding to the next task.
+After completing a task and its test runs as described above, the corresponding checkbox in `02-implementation.md` MUST be checked before proceeding to the next task.
 
 ## Commits
 
@@ -75,7 +77,7 @@ The commit message MUST NOT contain anything beyond the subject, that one body l
 The run is complete when:
 
 - Every task in the current phase is checked, and so is the phase's own checkbox.
-- All tests introduced during the phase pass, and no test in the Test Baseline commands fails that is not a known failure.
+- All tests introduced during the phase pass, and no test in the fast Test Baseline commands fails that is not a known failure. The report MUST name the slow commands left for verification.
 
 ## Reporting
 

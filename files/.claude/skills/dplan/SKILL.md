@@ -101,6 +101,8 @@ The assistant MUST:
 * Record every test that already fails as a known failure, by its full name, with the error it printed.
 * Leave a suite, or part of one, out of the commands if it cannot build, cannot start, or does not finish within 10 minutes, and record it as excluded with the error or behavior that was observed.
 * Run each command a second time, and record a test that passes in only one of the two runs as a known failure marked `flaky`.
+* Record how long the second run of each command took, and label the command `fast` if that was at most 30 seconds and `slow` otherwise. Fast commands run after every task; slow commands run once per phase, during verification. The label follows the measured time, not whether the tests are called unit or integration tests.
+* Split a suite into a fast and a slow command when a stable filter (e.g. a test category, directory, or project) separates its quick tests from its slow ones.
 * Add a command for each test suite that the plan's own tasks create, naming the task. Such a suite has no known failures.
 
 Errors MUST be quoted as observed, with any secret in them masked. A presumed cause (e.g. "no database server here") MUST NOT be recorded unless it was confirmed.
@@ -134,7 +136,8 @@ Measured at commit `{sha}`. If the repository has no tests and the plan creates 
 
 ### Commands
 
-- `{command}`: {n} run, {n} passed, {n} failed
+- `{command}` (fast, {n}s): {n} run, {n} passed, {n} failed
+- `{command}` (slow, {n}s): {n} run, {n} passed, {n} failed
 - `{command}`: created by T3
 
 ### Known Failures
