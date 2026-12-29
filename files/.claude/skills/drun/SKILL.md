@@ -22,6 +22,11 @@ The slug and the problem MUST each be passed as a single, correctly shell-quoted
 
 The assistant MUST NOT run any pipeline stage itself, and MUST NOT edit the plan files while the run is in progress.
 
-Once the command has started, the assistant MUST report that the run is in progress and where its logs are (`${TMPDIR:-/tmp}/drun-{slug}/`), and STOP. When the command exits, the assistant MUST report its last lines: either that the plan is complete, or the reason it stopped and the log to look at.
+Once the command has started, the assistant MUST report that the run is in progress and where its logs are (the directory printed on the first line of its output), and STOP. When the command exits, the assistant MUST report its last lines: either that the plan is complete, or the reason it stopped and the log to look at.
+
+Each run keeps two records:
+
+- The full event stream of every stage, in `${XDG_STATE_HOME:-~/.local/state}/drun/{repository}/{slug}/{run}/`. These files can contain anything a stage read or printed, including secrets, and MUST NOT be committed.
+- A summary with one JSON line per stage (models, session, duration, tokens, cost, status, check verdict, commits, stream path), appended to `run-log.jsonl` in the plan directory and committed when the run exits.
 
 The pipeline runs every stage with `--permission-mode bypassPermissions`. It is meant for sandboxed or disposable machines.
