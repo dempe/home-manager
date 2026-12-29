@@ -69,12 +69,15 @@ The Dependencies section of `02-implementation.md` is a Mermaid flowchart in whi
 
 ### Test Baseline
 
-The assistant MUST verify that `02-implementation.md` has a Test Baseline section that either says "No test suite." or meets both conditions:
+The assistant MUST verify that `02-implementation.md` has a Test Baseline section that either says "No test suite." or meets every condition below:
 
 1. It lists at least one command, and every command has either its measured results or the task that creates its suite.
 2. Every known failure states an observed error, and every exclusion states an observed error or behavior or the `file:line` of an outside connection.
+3. Every task named as creating a suite exists in the Tasks section.
 
-The assistant MUST NOT run the commands.
+This check covers only whether the section is complete. The assistant MUST NOT run the commands, and MUST NOT fail an entry because it doubts a recorded result or because a task's description does not mention the suite it is said to create.
+
+The planning stage measures the baseline itself. A `Required change` for this section MUST ask for the missing measurement or entry, and MUST NOT ask for a task that measures it.
 
 ## File Format
 
