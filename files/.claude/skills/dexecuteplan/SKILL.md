@@ -48,7 +48,7 @@ For each implementation task, the agent MUST:
 2. Implement the minimum change required.
 3. Verify the test passes.
 4. Refactor if appropriate.
-5. Verify all relevant tests pass.
+5. Verify all relevant tests pass, apart from those listed under Known Failures in the Test Baseline section of `02-implementation.md`. A known failure MUST NOT be worked on unless a task calls for it.
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
@@ -75,7 +75,7 @@ The commit message MUST NOT contain anything beyond the subject, that one body l
 The run is complete when:
 
 - Every task in the current phase is checked, and so is the phase's own checkbox.
-- All tests introduced during the phase pass, and all relevant existing tests continue to pass.
+- All tests introduced during the phase pass, and no test in the Test Baseline commands fails that is not a known failure.
 
 ## Reporting
 

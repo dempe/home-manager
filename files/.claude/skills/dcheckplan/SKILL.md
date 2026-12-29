@@ -67,6 +67,15 @@ The Dependencies section of `02-implementation.md` is a Mermaid flowchart in whi
 
 4. **All referenced tasks exist.** Every node ID in the graph, whether declared or used in an edge, MUST be a task label that exists in the Tasks section.
 
+### Test Baseline
+
+The assistant MUST verify that `02-implementation.md` has a Test Baseline section that either says "No test suite." or meets both conditions:
+
+1. It lists at least one command, and every command has either its measured results or the task that creates its suite.
+2. Every known failure states an observed error, and every exclusion states an observed error or behavior or the `file:line` of an outside connection.
+
+The assistant MUST NOT run the commands.
+
 ## File Format
 
 The plan check artefact MUST conform to the following format:
@@ -104,6 +113,13 @@ PASS or FAIL.
 PASS or FAIL for each of: valid graph, no cycles, phase ordering, all referenced tasks exist.
 
 - [ ] **T5 → T2** (FAIL: phase ordering): {the problem}
+  - Required change: {what the plan must change}
+
+## Test Baseline
+
+PASS or FAIL.
+
+- [ ] **`{command, test or suite}`** (FAIL): {the problem}
   - Required change: {what the plan must change}
 ```
 

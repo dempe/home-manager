@@ -34,7 +34,7 @@ The phase under verification is the last phase in `02-implementation.md` whose t
 
 ## Purpose
 
-This stage SHALL verify every requirement in `01-scope.md` whose tasks are all complete, run the full test suite, and review the changes made in the phase under verification.
+This stage SHALL verify every requirement in `01-scope.md` whose tasks are all complete, run the plan's test commands, and review the changes made in the phase under verification.
 
 Because the check covers every completed requirement, not only those touched by the phase, the report for the last phase is the verification of the whole plan.
 
@@ -69,7 +69,16 @@ For each FAIL, the assistant MUST describe:
 
 ## Test Suite
 
-The assistant MUST run the project's full test suite and record the results. If the project has no test suite, the assistant MUST state that in the Test Suite section.
+The Test Baseline section of `02-implementation.md` defines which tests count. If the section is missing, the assistant MUST abort and report that the plan has no test baseline.
+
+The assistant MUST run every command listed there, exactly as written, except those whose suite is created by a task that is still unchecked. It MUST NOT add, drop, or change commands, and excluded suites MUST NOT affect the result.
+
+Each failing test is one of:
+
+- **Known failure**: listed under Known Failures. It does not affect the result.
+- **New failure**: anything else, including a command that no longer builds, starts, or finishes. Every new failure is a FAIL.
+
+For each new failure, the assistant MUST record the error as printed, with any secret in it masked, and the task that caused it with the requirement(s) that task names. If no task caused it, the assistant MUST say so. A cause MUST NOT be stated unless it was confirmed during this run; otherwise it MUST be written as "cause not confirmed".
 
 ## Code Review
 
@@ -80,11 +89,22 @@ Each finding MUST include:
 - A concrete failure scenario: the inputs or state, and the wrong result.
 - The task whose commit introduced it, and the requirement(s) that task names in its commit body.
 
-Every finding is a FAIL. Style, naming, and other matters that do not cause wrong behavior are not findings.
+Style, naming, and other matters that do not cause wrong behavior are not findings.
+
+A finding is **blocking** only if both of the following hold. Every blocking finding is a FAIL.
+
+1. The wrong result violates a requirement in `01-scope.md`, or breaks behavior that worked before the phase.
+2. The triggering input or state can really occur in this project: it exists in the repository or its data, or it can arrive through an interface the project exposes. Any input an untrusted party can send counts as one that can occur.
+
+For a blocking finding, the assistant MUST state the evidence for the second condition, e.g. the `file:line` where the input occurs or the interface that accepts it. An input that is merely conceivable is not evidence.
+
+Every other finding is **non-blocking**. It is recorded as a note and does not affect the result.
+
+Before writing its own report, the assistant MUST read the Notes in every verification report already in the plan directory, including one it is about to overwrite, and carry over each note that still applies to the current code. The report for the last phase therefore lists every open note of the whole plan.
 
 ## Overall Result
 
-The overall result is **PASS** only if no requirement is FAIL, the code review has no findings, and the test suite passes. Otherwise it is **FAIL**. Pending requirements do not affect the overall result. The overall result MUST be recorded in the frontmatter `result` field, and the number of Pending requirements in the `pending` field.
+The overall result is **PASS** only if no requirement is FAIL, the code review has no blocking findings, and there are no new test failures. Otherwise it is **FAIL**. Pending requirements, notes, and known failures do not affect the overall result. Every FAIL MUST therefore be traceable to an entry in the report that the planning stage can act on. The overall result MUST be recorded in the frontmatter `result` field, the number of Pending requirements in the `pending` field, and the number of notes in the `notes` field.
 
 ## File Format
 
@@ -98,11 +118,12 @@ phase: {phase}
 date: YYYY-MM-DD HH:mm:ss
 result: {PASS or FAIL}
 pending: {number of Pending requirements}
+notes: {number of non-blocking findings}
 ---
 
 ## Summary
 
-PASS or FAIL overall, with counts (e.g., "FAIL: 9 pass, 1 fail, 3 pending, 1 review finding, suite 42/42").
+PASS or FAIL overall, with counts (e.g., "FAIL: 9 pass, 1 fail, 3 pending, 1 blocking finding, 2 notes, 0 new test failures, 3 known failures").
 
 ## Requirements
 
@@ -129,20 +150,30 @@ PASS or FAIL overall, with counts (e.g., "FAIL: 9 pass, 1 fail, 3 pending, 1 rev
 
 ## Code Review
 
-PASS if there are no findings, otherwise FAIL.
+PASS if there are no blocking findings, otherwise FAIL.
 
 - [ ] **R1** (FAIL): `{file}:{line}` — {the bug}
   - Failure scenario: {inputs or state → wrong result}
+  - Can occur because: {where the input exists, or the interface that accepts it}
   - Introduced by: T5 (FR2)
+
+### Notes
+
+- **O1**: `{file}:{line}` — {the bug}
+  - Failure scenario: {inputs or state → wrong result}
+  - Not blocking because: {which condition does not hold}
+  - Introduced by: T4 (FR1)
 
 ## Test Suite
 
-Summary of test execution results:
+PASS if there are no new failures, otherwise FAIL.
 
-- Total tests run: {n}
-- Passed: {n}
-- Failed: {n}
-- Skipped: {n}
+- `{command}`: {n} run, {n} passed, {n} known failures, {n} new failures, {n} skipped
+
+### New Failures
+
+- [ ] **N1** (FAIL): `{full test name}` — {error as printed}
+  - Caused by: T5 (FR2)
 ```
 
 ## Commit
@@ -157,7 +188,7 @@ After writing `04-verification-phase-{phase}.md`, the assistant MUST:
 
 * Confirm the file path.
 * State the overall result and the counts.
-* List any FAIL requirements and review findings.
+* List any FAIL requirements, blocking findings, and new test failures, and state the number of notes.
 * STOP.
 
 The assistant MUST NOT proceed into implementation or further planning.

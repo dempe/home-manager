@@ -1,6 +1,6 @@
 ---
 name: dplan
-description: Produce a detailed implementation plan from an existing discovery artifact, revise it to fix problems found by plan validation, or extend it with tasks for requirements that failed verification. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
+description: Produce a detailed implementation plan from an existing discovery artifact, revise it to fix problems found by plan validation, or extend it with tasks for problems found by verification. This stage MUST NOT modify discovery artifacts and MUST NOT begin implementation.
 ---
 
 # Planning Stage
@@ -69,10 +69,13 @@ In Fix-up Mode, the assistant:
 
 * MUST treat the verification reports as immutable, like `01-scope.md`.
 * MUST NOT change any existing task or graph edge in `02-implementation.md`, or any checkbox other than phase X's own. Changes are otherwise append-only.
-* MUST append tasks to the end of phase X's task list that together address every FAIL requirement and every code review finding in the report.
-* MUST label the new tasks continuing from the highest existing task number, in the same task format. Each task MUST reference the requirement(s) it addresses; for a code review finding, these are the requirement(s) the finding names.
+* MUST append tasks to the end of phase X's task list that together address every FAIL requirement, every blocking code review finding, and every new test failure in the report. Non-blocking findings MUST NOT get tasks.
+* MUST label the new tasks continuing from the highest existing task number, in the same task format. Each task MUST reference the requirement(s) it addresses; for a code review finding or a new test failure, these are the requirement(s) that entry names.
 * MUST declare the new tasks as labeled nodes in the Mermaid graph, with edges for their dependencies, which MAY be on existing tasks in phase X or earlier phases.
 * MUST uncheck phase X's own checkbox in the Phases list, since the phase has work again.
+* MUST NOT change the Test Baseline section, except to add a command for a test suite that one of the new tasks creates. A new test failure MUST be fixed, never added to the known failures.
+
+If a new test failure is caused by the environment rather than by the plan's changes, the assistant MUST NOT append tasks for it. It MUST instead report the failure and the observed error, and STOP.
 
 If a FAIL stems from a defective requirement in `01-scope.md` rather than from missing or incorrect implementation, the assistant MUST NOT append tasks for it. It MUST instead report the defective requirement and why it is defective, and STOP.
 
@@ -86,6 +89,25 @@ The assistant MUST work without asking the user anything. It MUST decide the fol
 * Risk tradeoffs.
 * Migration considerations.
 * Operational concerns.
+
+## Test Baseline
+
+Before writing a new plan, the assistant MUST find every existing test suite in the repository and run it, so that verification can tell failures the plan causes from failures that were already there. The results go in the Test Baseline section, which is the only definition of "the test suite passes" for the rest of the plan.
+
+The assistant MUST:
+
+* Read the configuration and connection settings of each suite before running it. A suite, or part of one, that would connect to a database, service, or account outside this machine MUST NOT be run. It is left out of the commands and recorded as excluded, with the `file:line` of the connection setting and without its value. Fetching packages from public registries is allowed.
+* Record the exact commands, to be run from the repository root. Each command MUST finish without supervision and MUST be the same command that was run to produce the baseline.
+* Record every test that already fails as a known failure, by its full name, with the error it printed.
+* Leave a suite, or part of one, out of the commands if it cannot build, cannot start, or does not finish within 10 minutes, and record it as excluded with the error or behavior that was observed.
+* Run each command a second time, and record a test that passes in only one of the two runs as a known failure marked `flaky`.
+* Add a command for each test suite that the plan's own tasks create, naming the task. Such a suite has no known failures.
+
+Errors MUST be quoted as observed, with any secret in them masked. A presumed cause (e.g. "no database server here") MUST NOT be recorded unless it was confirmed.
+
+If a plan check asks for a missing Test Baseline section after tasks have already been executed, the baseline MUST be measured at the commit before the first task, in a temporary git worktree outside the repository.
+
+Running the tests MUST NOT change the working tree. The assistant MUST NOT install anything or change any code to make a test pass at this stage; if the scope calls for that, it is a task.
 
 ## File Format
 
@@ -105,6 +127,24 @@ A 1 - 3 sentence overview of the proposed solution.
 ## Architecture
 
 High-level overview of the proposed architecture.
+
+## Test Baseline
+
+Measured at commit `{sha}`. If the repository has no tests and the plan creates none, this section MUST contain only the sentence "No test suite."
+
+### Commands
+
+- `{command}`: {n} run, {n} passed, {n} failed
+- `{command}`: created by T3
+
+### Known Failures
+
+- `{full test name}`: {error as printed}
+- `{full test name}` (flaky): {error as printed}
+
+### Excluded
+
+- `{suite}`: {error or behavior observed, or `file:line` of the outside connection}
 
 ## Phases
 
