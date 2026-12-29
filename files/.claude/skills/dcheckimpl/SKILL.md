@@ -71,7 +71,7 @@ For each FAIL, the assistant MUST describe:
 
 The Test Baseline section of `02-implementation.md` defines which tests count. If the section is missing, the assistant MUST abort and report that the plan has no test baseline.
 
-The assistant MUST run every command listed there, exactly as written, except those whose suite is created by a task that is still unchecked. It MUST NOT add, drop, or change commands, and excluded suites MUST NOT affect the result.
+The assistant MUST run every command listed there, exactly as written, except those whose suite is created by a task that is still unchecked. This is the only full test run of the phase, so each command MUST be run once; to examine a failure, only the failing tests MAY be run again. The assistant MUST NOT add, drop, or change commands, and excluded suites MUST NOT affect the result.
 
 Each failing test is one of:
 

@@ -48,11 +48,13 @@ For each implementation task, the agent MUST:
 2. Implement the minimum change required.
 3. Verify the test passes.
 4. Refactor if appropriate.
-5. Verify all relevant tests pass, apart from those listed under Known Failures in the Test Baseline section of `02-implementation.md`. A known failure MUST NOT be worked on unless a task calls for it.
+5. Run all unit tests, and only the integration and system tests affected by the task. Verify that they pass, apart from those listed under Known Failures in the Test Baseline section of `02-implementation.md`. A known failure MUST NOT be worked on unless a task calls for it.
+
+The full test suites MUST NOT be run in this stage. They run once per phase, during verification.
 
 If no automated test can reasonably be created, document the reason and perform the smallest possible verification procedure.
 
-After completing a task and verifying all relevant tests pass, the corresponding checkbox in `02-implementation.md` MUST be checked before proceeding to the next task.
+After completing a task and verifying that these tests pass, the corresponding checkbox in `02-implementation.md` MUST be checked before proceeding to the next task.
 
 ## Commits
 
@@ -75,7 +77,7 @@ The commit message MUST NOT contain anything beyond the subject, that one body l
 The run is complete when:
 
 - Every task in the current phase is checked, and so is the phase's own checkbox.
-- All tests introduced during the phase pass, and no test in the Test Baseline commands fails that is not a known failure.
+- All tests introduced during the phase pass, and all unit tests and affected integration and system tests pass, apart from known failures.
 
 ## Reporting
 
@@ -92,6 +94,6 @@ When the phase is finished, the assistant MUST report in this format:
    - **Task**: the task label in bold plus a short name.
    - **Red**: the observed failure, not a restatement of the test. If no automated test was reasonable, write "no automated test" and name the smaller verification performed instead.
    - **Change**: the files touched and the behavior change, in plain words.
-   - **Tests**: the number of tests and what they check. For a full-suite run, give the pass count (e.g. "full suite, 14/14").
+   - **Tests**: the number of tests and what they check. For the unit test run, give the pass count (e.g. "all unit tests, 14/14").
 
 3. An overall summary of the work completed in the phase: the notable constraints that were honored (e.g. untouched areas, no internal plan IDs in client code), deviations from the plan and their reason, and any open issues or risks discovered.
