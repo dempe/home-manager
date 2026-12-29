@@ -75,8 +75,12 @@ The assistant MUST run every command listed there, exactly as written, except th
 
 Each failing test is one of:
 
-- **Known failure**: listed under Known Failures. It does not affect the result.
-- **New failure**: anything else, including a command that no longer builds, starts, or finishes. Every new failure is a FAIL.
+- **Known failure**: listed under Known Failures, and failing for the reason recorded there. It does not affect the result.
+- **New failure**: anything else, including a listed test that fails for a different reason, and a command that no longer builds, starts, or finishes. Every new failure is a FAIL.
+
+The reason is the exception or error type together with the core of the message. The assistant MUST compare it with the recorded error for every failing test that is listed. Details that vary between runs, such as measured times, temporary paths, line numbers, and generated IDs, MUST be ignored.
+
+A test that fails for a known reason can hide a new bug behind the old error, and an excluded test is not run at all. The assistant MUST therefore list every known failure and every excluded suite under Not Really Tested, with the code it would exercise. This list does not affect the result.
 
 For each new failure, the assistant MUST record the error as printed, with any secret in it masked, and the task that caused it with the requirement(s) that task names. If no task caused it, the assistant MUST say so. A cause MUST NOT be stated unless it was confirmed during this run; otherwise it MUST be written as "cause not confirmed".
 
@@ -173,7 +177,12 @@ PASS if there are no new failures, otherwise FAIL.
 ### New Failures
 
 - [ ] **N1** (FAIL): `{full test name}` — {error as printed}
+  - Baseline reason: {recorded error, if the test is a known failure that now fails for a different reason}
   - Caused by: T5 (FR2)
+
+### Not Really Tested
+
+- `{test, group of tests with the same reason, or excluded suite}`: {code it would exercise} — {known reason or why it is excluded}
 ```
 
 ## Commit
